@@ -11,6 +11,10 @@ import Contact from "./pages/Contact";
 import CaseStudies from "./pages/CaseStudies";
 import Blog from "./pages/Blog";
 import MarfourCaseStudy from "./pages/MarfourCaseStudy";
+import TherapistCaseStudy from "./pages/TherapistCaseStudy";
+import EternalWigsCaseStudy from "./pages/EternalWigsCaseStudy";
+import RoomzzzCaseStudy from "./pages/RoomzzzCaseStudy";
+import BlacksheepCaseStudy from "./pages/BlacksheepCaseStudy";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -29,6 +33,10 @@ const App = () => (
             <Route path="/contact" element={<Contact />} />
             <Route path="/case-studies" element={<CaseStudies />} />
             <Route path="/case-studies/marfour" element={<MarfourCaseStudy />} />
+            <Route path="/case-studies/therapist" element={<TherapistCaseStudy />} />
+            <Route path="/case-studies/eternal-wigs" element={<EternalWigsCaseStudy />} />
+            <Route path="/case-studies/roomzzz" element={<RoomzzzCaseStudy />} />
+            <Route path="/case-studies/blacksheep" element={<BlacksheepCaseStudy />} />
             <Route path="/blog" element={<Blog />} />
             <Route path="*" element={<NotFound />} />
           </Routes>
