@@ -1,7 +1,10 @@
 import { Link } from "react-router-dom";
+import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import SEOHead from "@/components/SEOHead";
 import Layout from "@/components/Layout";
+import AnimatedSection from "@/components/AnimatedSection";
+import CountUp from "@/components/CountUp";
 import heroBg from "@/assets/hero-bg.jpg";
 import {
   MapPin,
@@ -24,10 +27,7 @@ const jsonLd = {
     "Data-driven SEO agency specializing in Local SEO and E-commerce SEO strategies that deliver measurable results.",
   url: "https://rankthon.com",
   telephone: "",
-  address: {
-    "@type": "PostalAddress",
-    addressCountry: "US",
-  },
+  address: { "@type": "PostalAddress", addressCountry: "US" },
   sameAs: [],
   service: [
     { "@type": "Service", name: "Local SEO" },
@@ -103,6 +103,22 @@ const processSteps = [
   { step: "04", title: "Report & Scale", description: "Monthly reporting with clear KPIs and scaling recommendations." },
 ];
 
+const containerVariants = {
+  hidden: {},
+  visible: {
+    transition: { staggerChildren: 0.12 },
+  },
+};
+
+const itemVariants = {
+  hidden: { opacity: 0, y: 30 },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.5, ease: [0.21, 0.47, 0.32, 0.98] as const },
+  },
+};
+
 const Index = () => {
   return (
     <Layout>
@@ -122,22 +138,42 @@ const Index = () => {
           backgroundPosition: "center",
         }}
       >
-        <div className="absolute inset-0 bg-background/85" />
-        <div className="container relative z-10 py-24 md:py-32 lg:py-40">
+        <div className="absolute inset-0 bg-background/90" />
+        <div className="container relative z-10 py-24 md:py-32 lg:py-44">
           <div className="mx-auto max-w-3xl text-center">
-            <p className="mb-4 text-sm font-semibold uppercase tracking-widest text-primary">
+            <motion.p
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5 }}
+              className="mb-4 text-sm font-semibold uppercase tracking-widest text-primary"
+            >
               SEO That Drives Revenue
-            </p>
-            <h1 className="mb-6 text-4xl font-bold leading-tight tracking-tight text-foreground md:text-5xl lg:text-6xl text-balance">
+            </motion.p>
+            <motion.h1
+              initial={{ opacity: 0, y: 30 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.15 }}
+              className="mb-6 text-4xl font-extrabold leading-tight tracking-tight text-foreground md:text-5xl lg:text-6xl text-balance"
+            >
               Rank Higher. <span className="text-primary">Convert More.</span>{" "}
               Grow Faster.
-            </h1>
-            <p className="mx-auto mb-8 max-w-2xl text-lg leading-relaxed text-muted-foreground md:text-xl">
+            </motion.h1>
+            <motion.p
+              initial={{ opacity: 0, y: 30 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.3 }}
+              className="mx-auto mb-8 max-w-2xl text-lg leading-relaxed text-muted-foreground md:text-xl"
+            >
               We build data-driven SEO strategies for local businesses and
               e-commerce brands that deliver measurable traffic, leads, and
               revenue growth.
-            </p>
-            <div className="flex flex-col items-center gap-4 sm:flex-row sm:justify-center">
+            </motion.p>
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: 0.45 }}
+              className="flex flex-col items-center gap-4 sm:flex-row sm:justify-center"
+            >
               <Button size="lg" asChild>
                 <Link to="/contact">
                   Get Your Free SEO Audit
@@ -147,7 +183,7 @@ const Index = () => {
               <Button variant="outline" size="lg" asChild>
                 <Link to="/case-studies">View Case Studies</Link>
               </Button>
-            </div>
+            </motion.div>
           </div>
         </div>
       </section>
@@ -158,9 +194,10 @@ const Index = () => {
           <div className="grid grid-cols-2 gap-8 md:grid-cols-4">
             {stats.map((stat) => (
               <div key={stat.label} className="text-center">
-                <p className="text-3xl font-bold text-primary md:text-4xl">
-                  {stat.value}
-                </p>
+                <CountUp
+                  value={stat.value}
+                  className="block text-3xl font-extrabold text-primary md:text-4xl"
+                />
                 <p className="mt-1 text-sm opacity-70">{stat.label}</p>
               </div>
             ))}
@@ -171,109 +208,145 @@ const Index = () => {
       {/* Services */}
       <section className="py-20 md:py-28" id="services">
         <div className="container">
-          <div className="mx-auto mb-16 max-w-2xl text-center">
+          <AnimatedSection className="mx-auto mb-16 max-w-2xl text-center">
             <p className="mb-3 text-sm font-semibold uppercase tracking-widest text-primary">
               What We Do
             </p>
-            <h2 className="mb-4 text-3xl font-bold tracking-tight text-foreground md:text-4xl">
+            <h2 className="mb-4 text-3xl font-extrabold tracking-tight text-foreground md:text-4xl">
               SEO Services That Move the Needle
             </h2>
             <p className="text-muted-foreground">
               We focus on the strategies that actually drive business growth — not
               vanity metrics.
             </p>
-          </div>
-          <div className="grid gap-8 md:grid-cols-2">
+          </AnimatedSection>
+          <motion.div
+            variants={containerVariants}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, margin: "-60px" }}
+            className="grid gap-8 md:grid-cols-2"
+          >
             {services.map((service) => (
-              <Link
-                key={service.title}
-                to={service.href}
-                className="group rounded-lg border border-border bg-card p-8 transition-all hover:border-primary/30 hover:shadow-md"
-              >
-                <service.icon className="mb-4 h-8 w-8 text-primary" />
-                <h3 className="mb-2 text-xl font-semibold text-foreground group-hover:text-primary transition-colors">
-                  {service.title}
-                </h3>
-                <p className="text-muted-foreground leading-relaxed">
-                  {service.description}
-                </p>
-                <span className="mt-4 inline-flex items-center text-sm font-medium text-primary opacity-0 transition-opacity group-hover:opacity-100">
-                  Learn more <ArrowRight className="ml-1 h-3 w-3" />
-                </span>
-              </Link>
+              <motion.div key={service.title} variants={itemVariants}>
+                <Link
+                  to={service.href}
+                  className="group flex flex-col rounded-lg border border-border bg-card p-8 transition-all hover:border-primary/40 hover:shadow-lg hover:-translate-y-1 duration-300"
+                >
+                  <motion.div
+                    whileHover={{ scale: 1.1, rotate: -5 }}
+                    transition={{ type: "spring", stiffness: 300 }}
+                  >
+                    <service.icon className="mb-4 h-8 w-8 text-primary" />
+                  </motion.div>
+                  <h3 className="mb-2 text-xl font-bold text-foreground group-hover:text-primary transition-colors">
+                    {service.title}
+                  </h3>
+                  <p className="text-muted-foreground leading-relaxed">
+                    {service.description}
+                  </p>
+                  <span className="mt-4 inline-flex items-center text-sm font-medium text-primary opacity-0 transition-opacity group-hover:opacity-100">
+                    Learn more <ArrowRight className="ml-1 h-3 w-3" />
+                  </span>
+                </Link>
+              </motion.div>
             ))}
-          </div>
+          </motion.div>
         </div>
       </section>
 
       {/* Process */}
       <section className="bg-section-alt py-20 md:py-28">
         <div className="container">
-          <div className="mx-auto mb-16 max-w-2xl text-center">
+          <AnimatedSection className="mx-auto mb-16 max-w-2xl text-center">
             <p className="mb-3 text-sm font-semibold uppercase tracking-widest text-primary">
               Our Process
             </p>
-            <h2 className="mb-4 text-3xl font-bold tracking-tight text-foreground md:text-4xl">
+            <h2 className="mb-4 text-3xl font-extrabold tracking-tight text-foreground md:text-4xl">
               A Proven System for SEO Growth
             </h2>
-          </div>
-          <div className="grid gap-8 md:grid-cols-4">
-            {processSteps.map((step) => (
-              <div key={step.step} className="text-center md:text-left">
-                <span className="text-4xl font-bold text-primary/20">
+          </AnimatedSection>
+          <motion.div
+            variants={containerVariants}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, margin: "-60px" }}
+            className="grid gap-8 md:grid-cols-4"
+          >
+            {processSteps.map((step, i) => (
+              <motion.div
+                key={step.step}
+                variants={itemVariants}
+                className="relative text-center md:text-left"
+              >
+                <span className="text-5xl font-black text-primary/15">
                   {step.step}
                 </span>
-                <h3 className="mt-2 text-lg font-semibold text-foreground">
+                <h3 className="mt-2 text-lg font-bold text-foreground">
                   {step.title}
                 </h3>
                 <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
                   {step.description}
                 </p>
-              </div>
+                {i < processSteps.length - 1 && (
+                  <div className="hidden md:block absolute top-6 -right-4 text-primary/20">
+                    <ArrowRight className="h-6 w-6" />
+                  </div>
+                )}
+              </motion.div>
             ))}
-          </div>
+          </motion.div>
         </div>
       </section>
 
       {/* Case Studies Teaser */}
       <section className="py-20 md:py-28">
         <div className="container">
-          <div className="mx-auto mb-16 max-w-2xl text-center">
+          <AnimatedSection className="mx-auto mb-16 max-w-2xl text-center">
             <p className="mb-3 text-sm font-semibold uppercase tracking-widest text-primary">
               Results
             </p>
-            <h2 className="mb-4 text-3xl font-bold tracking-tight text-foreground md:text-4xl">
+            <h2 className="mb-4 text-3xl font-extrabold tracking-tight text-foreground md:text-4xl">
               Real Results for Real Businesses
             </h2>
-          </div>
-          <div className="grid gap-8 md:grid-cols-3">
+          </AnimatedSection>
+          <motion.div
+            variants={containerVariants}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, margin: "-60px" }}
+            className="grid gap-8 md:grid-cols-3"
+          >
             {caseStudies.map((study) => (
-              <div
+              <motion.div
                 key={study.title}
-                className="rounded-lg border border-border bg-card p-8"
+                variants={itemVariants}
+                whileHover={{ y: -6 }}
+                transition={{ type: "spring", stiffness: 300 }}
+                className="rounded-lg border border-border bg-card p-8 cursor-pointer"
               >
-                <span className="inline-block rounded-full bg-primary/10 px-3 py-1 text-xs font-medium text-primary">
+                <span className="inline-block rounded-full bg-primary/10 px-3 py-1 text-xs font-semibold text-primary">
                   {study.category}
                 </span>
-                <h3 className="mt-4 text-lg font-semibold text-foreground">
+                <h3 className="mt-4 text-lg font-bold text-foreground">
                   {study.title}
                 </h3>
-                <p className="mt-2 text-3xl font-bold text-primary">
+                <p className="mt-2 text-3xl font-extrabold text-primary">
                   {study.metric}
                 </p>
                 <p className="mt-1 text-sm text-muted-foreground">
                   {study.result}
                 </p>
-              </div>
+              </motion.div>
             ))}
-          </div>
-          <div className="mt-12 text-center">
+          </motion.div>
+          <AnimatedSection delay={0.3} className="mt-12 text-center">
             <Button variant="outline" asChild>
               <Link to="/case-studies">
                 View All Case Studies <ArrowRight className="ml-2 h-4 w-4" />
               </Link>
             </Button>
-          </div>
+          </AnimatedSection>
         </div>
       </section>
 
@@ -281,11 +354,11 @@ const Index = () => {
       <section className="bg-section-alt py-20 md:py-28">
         <div className="container">
           <div className="grid gap-12 md:grid-cols-2 md:items-center">
-            <div>
+            <AnimatedSection direction="left">
               <p className="mb-3 text-sm font-semibold uppercase tracking-widest text-primary">
                 Why Rankthon
               </p>
-              <h2 className="mb-6 text-3xl font-bold tracking-tight text-foreground md:text-4xl">
+              <h2 className="mb-6 text-3xl font-extrabold tracking-tight text-foreground md:text-4xl">
                 Your Growth Partner, Not Just Another Agency
               </h2>
               <ul className="space-y-4">
@@ -295,32 +368,47 @@ const Index = () => {
                   "Dedicated account manager for every client",
                   "Proven track record across 150+ businesses",
                   "Focus on ROI, not just rankings",
-                ].map((item) => (
-                  <li key={item} className="flex items-start gap-3">
+                ].map((item, i) => (
+                  <motion.li
+                    key={item}
+                    initial={{ opacity: 0, x: -20 }}
+                    whileInView={{ opacity: 1, x: 0 }}
+                    viewport={{ once: true }}
+                    transition={{ delay: i * 0.1, duration: 0.4 }}
+                    className="flex items-start gap-3"
+                  >
                     <CheckCircle className="mt-0.5 h-5 w-5 shrink-0 text-primary" />
                     <span className="text-muted-foreground">{item}</span>
-                  </li>
+                  </motion.li>
                 ))}
               </ul>
-            </div>
-            <div className="grid grid-cols-2 gap-4">
+            </AnimatedSection>
+            <motion.div
+              variants={containerVariants}
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true }}
+              className="grid grid-cols-2 gap-4"
+            >
               {[
                 { icon: TrendingUp, label: "Traffic Growth" },
                 { icon: Target, label: "Keyword Rankings" },
                 { icon: BarChart3, label: "Revenue Impact" },
                 { icon: Users, label: "Lead Generation" },
               ].map((item) => (
-                <div
+                <motion.div
                   key={item.label}
-                  className="flex flex-col items-center rounded-lg border border-border bg-card p-6 text-center"
+                  variants={itemVariants}
+                  whileHover={{ scale: 1.05, borderColor: "hsl(224 85% 60% / 0.4)" }}
+                  className="flex flex-col items-center rounded-lg border border-border bg-card p-6 text-center transition-shadow hover:shadow-md"
                 >
                   <item.icon className="mb-3 h-8 w-8 text-primary" />
-                  <span className="text-sm font-medium text-foreground">
+                  <span className="text-sm font-semibold text-foreground">
                     {item.label}
                   </span>
-                </div>
+                </motion.div>
               ))}
-            </div>
+            </motion.div>
           </div>
         </div>
       </section>
@@ -328,8 +416,8 @@ const Index = () => {
       {/* CTA */}
       <section className="bg-foreground py-20 text-background md:py-28">
         <div className="container">
-          <div className="mx-auto max-w-2xl text-center">
-            <h2 className="mb-4 text-3xl font-bold tracking-tight md:text-4xl">
+          <AnimatedSection className="mx-auto max-w-2xl text-center">
+            <h2 className="mb-4 text-3xl font-extrabold tracking-tight md:text-4xl">
               Ready to Grow Your Organic Traffic?
             </h2>
             <p className="mb-8 text-lg opacity-70">
@@ -346,7 +434,7 @@ const Index = () => {
                 <ArrowRight className="ml-2 h-4 w-4" />
               </Link>
             </Button>
-          </div>
+          </AnimatedSection>
         </div>
       </section>
     </Layout>
