@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Playfair+Display:wght@600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -7,24 +7,24 @@
 @layer base {
   :root {
     --background: 0 0% 100%;
-    --foreground: 220 20% 10%;
+    --foreground: 222 47% 11%;
 
     --card: 0 0% 100%;
-    --card-foreground: 220 20% 10%;
+    --card-foreground: 222 47% 11%;
 
     --popover: 0 0% 100%;
-    --popover-foreground: 220 20% 10%;
+    --popover-foreground: 222 47% 11%;
 
-    --primary: 168 72% 29%;
+    --primary: 224 85% 60%;
     --primary-foreground: 0 0% 100%;
 
-    --secondary: 210 20% 96%;
-    --secondary-foreground: 220 20% 10%;
+    --secondary: 220 14% 96%;
+    --secondary-foreground: 222 47% 11%;
 
-    --muted: 210 15% 95%;
-    --muted-foreground: 220 10% 46%;
+    --muted: 220 14% 96%;
+    --muted-foreground: 220 9% 46%;
 
-    --accent: 168 72% 29%;
+    --accent: 224 85% 60%;
     --accent-foreground: 0 0% 100%;
 
     --destructive: 0 84% 60%;
@@ -32,13 +32,13 @@
 
     --border: 220 13% 91%;
     --input: 220 13% 91%;
-    --ring: 168 72% 29%;
+    --ring: 224 85% 60%;
 
     --radius: 0.5rem;
 
-    --hero-bg: 210 20% 98%;
-    --section-alt: 210 20% 97%;
-    --trust-bg: 220 20% 10%;
+    --hero-bg: 220 20% 98%;
+    --section-alt: 220 14% 96%;
+    --trust-bg: 222 47% 11%;
     --trust-foreground: 0 0% 100%;
 
     --sidebar-background: 0 0% 98%;
@@ -48,29 +48,29 @@
     --sidebar-accent: 240 4.8% 95.9%;
     --sidebar-accent-foreground: 240 5.9% 10%;
     --sidebar-border: 220 13% 91%;
-    --sidebar-ring: 168 72% 29%;
+    --sidebar-ring: 224 85% 60%;
   }
 
   .dark {
-    --background: 220 20% 6%;
+    --background: 222 47% 6%;
     --foreground: 210 20% 96%;
-    --card: 220 20% 8%;
+    --card: 222 47% 8%;
     --card-foreground: 210 20% 96%;
-    --popover: 220 20% 8%;
+    --popover: 222 47% 8%;
     --popover-foreground: 210 20% 96%;
-    --primary: 168 72% 40%;
+    --primary: 224 85% 60%;
     --primary-foreground: 0 0% 100%;
     --secondary: 220 15% 15%;
     --secondary-foreground: 210 20% 96%;
     --muted: 220 15% 15%;
     --muted-foreground: 220 10% 60%;
-    --accent: 168 72% 40%;
+    --accent: 224 85% 60%;
     --accent-foreground: 0 0% 100%;
     --destructive: 0 62.8% 30.6%;
     --destructive-foreground: 210 40% 98%;
     --border: 220 15% 18%;
     --input: 220 15% 18%;
-    --ring: 168 72% 40%;
+    --ring: 224 85% 60%;
   }
 }
 
@@ -88,7 +88,7 @@
   }
 
   h1, h2, h3 {
-    @apply font-display;
+    @apply font-sans font-bold;
   }
 }
 
