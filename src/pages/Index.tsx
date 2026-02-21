@@ -1,13 +1,355 @@
-// Update this page (the content is just a fallback if you fail to update the page)
+import { Link } from "react-router-dom";
+import { Button } from "@/components/ui/button";
+import SEOHead from "@/components/SEOHead";
+import Layout from "@/components/Layout";
+import heroBg from "@/assets/hero-bg.jpg";
+import {
+  MapPin,
+  ShoppingCart,
+  Code,
+  FileText,
+  ArrowRight,
+  TrendingUp,
+  Target,
+  BarChart3,
+  Users,
+  CheckCircle,
+} from "lucide-react";
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  name: "Rankthon",
+  description:
+    "Data-driven SEO agency specializing in Local SEO and E-commerce SEO strategies that deliver measurable results.",
+  url: "https://rankthon.com",
+  telephone: "",
+  address: {
+    "@type": "PostalAddress",
+    addressCountry: "US",
+  },
+  sameAs: [],
+  service: [
+    { "@type": "Service", name: "Local SEO" },
+    { "@type": "Service", name: "E-commerce SEO" },
+    { "@type": "Service", name: "WordPress & Technical SEO" },
+    { "@type": "Service", name: "Content & Link Building" },
+  ],
+};
+
+const services = [
+  {
+    icon: MapPin,
+    title: "Local SEO",
+    description:
+      "Dominate your local market with Google Business Profile optimization, local citations, and city-targeted landing pages.",
+    href: "/services#local-seo",
+  },
+  {
+    icon: ShoppingCart,
+    title: "E-commerce SEO",
+    description:
+      "Scale your online store's organic revenue with platform-specific strategies for Shopify, WooCommerce, and more.",
+    href: "/services#ecommerce-seo",
+  },
+  {
+    icon: Code,
+    title: "Technical SEO",
+    description:
+      "Fix what's holding your site back — Core Web Vitals, site architecture, crawlability, and indexation issues.",
+    href: "/services#technical-seo",
+  },
+  {
+    icon: FileText,
+    title: "Content & Link Building",
+    description:
+      "Earn authority with strategic content and high-quality backlinks that move the needle on rankings.",
+    href: "/services#content",
+  },
+];
+
+const stats = [
+  { value: "150+", label: "Clients Served" },
+  { value: "3x", label: "Avg. Traffic Growth" },
+  { value: "500+", label: "Keywords Ranked #1" },
+  { value: "98%", label: "Client Retention" },
+];
+
+const caseStudies = [
+  {
+    category: "Local SEO",
+    title: "Multi-Location Dental Practice",
+    result: "312% increase in organic traffic",
+    metric: "+312%",
+  },
+  {
+    category: "E-commerce",
+    title: "Shopify Fashion Brand",
+    result: "$1.2M in additional annual revenue",
+    metric: "$1.2M",
+  },
+  {
+    category: "Local SEO",
+    title: "Home Services Company",
+    result: "47 keywords in top 3 positions",
+    metric: "47 #1-3",
+  },
+];
+
+const processSteps = [
+  { step: "01", title: "Audit & Discovery", description: "We analyze your current SEO landscape, competitors, and opportunities." },
+  { step: "02", title: "Strategy & Roadmap", description: "A custom plan targeting high-impact keywords and technical fixes." },
+  { step: "03", title: "Execute & Optimize", description: "We implement on-page, off-page, and technical improvements." },
+  { step: "04", title: "Report & Scale", description: "Monthly reporting with clear KPIs and scaling recommendations." },
+];
 
 const Index = () => {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background">
-      <div className="text-center">
-        <h1 className="mb-4 text-4xl font-bold">Welcome to Your Blank App</h1>
-        <p className="text-xl text-muted-foreground">Start building your amazing project here!</p>
-      </div>
-    </div>
+    <Layout>
+      <SEOHead
+        title="Rankthon — Data-Driven SEO for Local & E-commerce Businesses"
+        description="Rankthon delivers measurable SEO results for local businesses and e-commerce brands. Get more traffic, leads, and revenue with proven strategies."
+        canonical="https://rankthon.com"
+        jsonLd={jsonLd}
+      />
+
+      {/* Hero Section */}
+      <section
+        className="relative overflow-hidden bg-hero-bg"
+        style={{
+          backgroundImage: `url(${heroBg})`,
+          backgroundSize: "cover",
+          backgroundPosition: "center",
+        }}
+      >
+        <div className="absolute inset-0 bg-background/85" />
+        <div className="container relative z-10 py-24 md:py-32 lg:py-40">
+          <div className="mx-auto max-w-3xl text-center">
+            <p className="mb-4 text-sm font-semibold uppercase tracking-widest text-primary">
+              SEO That Drives Revenue
+            </p>
+            <h1 className="mb-6 text-4xl font-bold leading-tight tracking-tight text-foreground md:text-5xl lg:text-6xl text-balance">
+              Rank Higher. <span className="text-primary">Convert More.</span>{" "}
+              Grow Faster.
+            </h1>
+            <p className="mx-auto mb-8 max-w-2xl text-lg leading-relaxed text-muted-foreground md:text-xl">
+              We build data-driven SEO strategies for local businesses and
+              e-commerce brands that deliver measurable traffic, leads, and
+              revenue growth.
+            </p>
+            <div className="flex flex-col items-center gap-4 sm:flex-row sm:justify-center">
+              <Button size="lg" asChild>
+                <Link to="/contact">
+                  Get Your Free SEO Audit
+                  <ArrowRight className="ml-2 h-4 w-4" />
+                </Link>
+              </Button>
+              <Button variant="outline" size="lg" asChild>
+                <Link to="/case-studies">View Case Studies</Link>
+              </Button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Stats Bar */}
+      <section className="border-b border-border bg-foreground text-background">
+        <div className="container py-10">
+          <div className="grid grid-cols-2 gap-8 md:grid-cols-4">
+            {stats.map((stat) => (
+              <div key={stat.label} className="text-center">
+                <p className="text-3xl font-bold text-primary md:text-4xl">
+                  {stat.value}
+                </p>
+                <p className="mt-1 text-sm opacity-70">{stat.label}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Services */}
+      <section className="py-20 md:py-28" id="services">
+        <div className="container">
+          <div className="mx-auto mb-16 max-w-2xl text-center">
+            <p className="mb-3 text-sm font-semibold uppercase tracking-widest text-primary">
+              What We Do
+            </p>
+            <h2 className="mb-4 text-3xl font-bold tracking-tight text-foreground md:text-4xl">
+              SEO Services That Move the Needle
+            </h2>
+            <p className="text-muted-foreground">
+              We focus on the strategies that actually drive business growth — not
+              vanity metrics.
+            </p>
+          </div>
+          <div className="grid gap-8 md:grid-cols-2">
+            {services.map((service) => (
+              <Link
+                key={service.title}
+                to={service.href}
+                className="group rounded-lg border border-border bg-card p-8 transition-all hover:border-primary/30 hover:shadow-md"
+              >
+                <service.icon className="mb-4 h-8 w-8 text-primary" />
+                <h3 className="mb-2 text-xl font-semibold text-foreground group-hover:text-primary transition-colors">
+                  {service.title}
+                </h3>
+                <p className="text-muted-foreground leading-relaxed">
+                  {service.description}
+                </p>
+                <span className="mt-4 inline-flex items-center text-sm font-medium text-primary opacity-0 transition-opacity group-hover:opacity-100">
+                  Learn more <ArrowRight className="ml-1 h-3 w-3" />
+                </span>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Process */}
+      <section className="bg-section-alt py-20 md:py-28">
+        <div className="container">
+          <div className="mx-auto mb-16 max-w-2xl text-center">
+            <p className="mb-3 text-sm font-semibold uppercase tracking-widest text-primary">
+              Our Process
+            </p>
+            <h2 className="mb-4 text-3xl font-bold tracking-tight text-foreground md:text-4xl">
+              A Proven System for SEO Growth
+            </h2>
+          </div>
+          <div className="grid gap-8 md:grid-cols-4">
+            {processSteps.map((step) => (
+              <div key={step.step} className="text-center md:text-left">
+                <span className="text-4xl font-bold text-primary/20">
+                  {step.step}
+                </span>
+                <h3 className="mt-2 text-lg font-semibold text-foreground">
+                  {step.title}
+                </h3>
+                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                  {step.description}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Case Studies Teaser */}
+      <section className="py-20 md:py-28">
+        <div className="container">
+          <div className="mx-auto mb-16 max-w-2xl text-center">
+            <p className="mb-3 text-sm font-semibold uppercase tracking-widest text-primary">
+              Results
+            </p>
+            <h2 className="mb-4 text-3xl font-bold tracking-tight text-foreground md:text-4xl">
+              Real Results for Real Businesses
+            </h2>
+          </div>
+          <div className="grid gap-8 md:grid-cols-3">
+            {caseStudies.map((study) => (
+              <div
+                key={study.title}
+                className="rounded-lg border border-border bg-card p-8"
+              >
+                <span className="inline-block rounded-full bg-primary/10 px-3 py-1 text-xs font-medium text-primary">
+                  {study.category}
+                </span>
+                <h3 className="mt-4 text-lg font-semibold text-foreground">
+                  {study.title}
+                </h3>
+                <p className="mt-2 text-3xl font-bold text-primary">
+                  {study.metric}
+                </p>
+                <p className="mt-1 text-sm text-muted-foreground">
+                  {study.result}
+                </p>
+              </div>
+            ))}
+          </div>
+          <div className="mt-12 text-center">
+            <Button variant="outline" asChild>
+              <Link to="/case-studies">
+                View All Case Studies <ArrowRight className="ml-2 h-4 w-4" />
+              </Link>
+            </Button>
+          </div>
+        </div>
+      </section>
+
+      {/* Trust / Why Us */}
+      <section className="bg-section-alt py-20 md:py-28">
+        <div className="container">
+          <div className="grid gap-12 md:grid-cols-2 md:items-center">
+            <div>
+              <p className="mb-3 text-sm font-semibold uppercase tracking-widest text-primary">
+                Why Rankthon
+              </p>
+              <h2 className="mb-6 text-3xl font-bold tracking-tight text-foreground md:text-4xl">
+                Your Growth Partner, Not Just Another Agency
+              </h2>
+              <ul className="space-y-4">
+                {[
+                  "Transparent reporting with real-time dashboards",
+                  "No long-term contracts — results keep you",
+                  "Dedicated account manager for every client",
+                  "Proven track record across 150+ businesses",
+                  "Focus on ROI, not just rankings",
+                ].map((item) => (
+                  <li key={item} className="flex items-start gap-3">
+                    <CheckCircle className="mt-0.5 h-5 w-5 shrink-0 text-primary" />
+                    <span className="text-muted-foreground">{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div className="grid grid-cols-2 gap-4">
+              {[
+                { icon: TrendingUp, label: "Traffic Growth" },
+                { icon: Target, label: "Keyword Rankings" },
+                { icon: BarChart3, label: "Revenue Impact" },
+                { icon: Users, label: "Lead Generation" },
+              ].map((item) => (
+                <div
+                  key={item.label}
+                  className="flex flex-col items-center rounded-lg border border-border bg-card p-6 text-center"
+                >
+                  <item.icon className="mb-3 h-8 w-8 text-primary" />
+                  <span className="text-sm font-medium text-foreground">
+                    {item.label}
+                  </span>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* CTA */}
+      <section className="bg-foreground py-20 text-background md:py-28">
+        <div className="container">
+          <div className="mx-auto max-w-2xl text-center">
+            <h2 className="mb-4 text-3xl font-bold tracking-tight md:text-4xl">
+              Ready to Grow Your Organic Traffic?
+            </h2>
+            <p className="mb-8 text-lg opacity-70">
+              Get a free, no-obligation SEO audit and discover exactly what's
+              holding your website back.
+            </p>
+            <Button
+              size="lg"
+              asChild
+              className="bg-primary text-primary-foreground hover:bg-primary/90"
+            >
+              <Link to="/contact">
+                Claim Your Free SEO Audit
+                <ArrowRight className="ml-2 h-4 w-4" />
+              </Link>
+            </Button>
+          </div>
+        </div>
+      </section>
+    </Layout>
   );
 };
 
