@@ -6,6 +6,16 @@ import { ArrowRight } from "lucide-react";
 
 const caseStudies = [
   {
+    id: 0,
+    category: "Local SEO",
+    title: "MARFOUR Law — International Law Firm",
+    problem: "Limited online visibility with only 200 monthly visitors. No local search rankings for legal services in Barcelona.",
+    result: "200 to 10K+ monthly visitors, €31,465 in local sales",
+    metric: "€31,465",
+    kpis: ["5,000% traffic growth", "€31,465 local sales revenue", "#1 local search rankings", "10K+ monthly visitors"],
+    link: "/case-studies/marfour",
+  },
+  {
     id: 1,
     category: "Local SEO",
     title: "Multi-Location Dental Practice",
@@ -67,33 +77,42 @@ const CaseStudies = () => (
 
     <section className="py-20 md:py-28">
       <div className="container space-y-12">
-        {caseStudies.map((study) => (
-          <div key={study.id} className="rounded-lg border border-border bg-card p-8 md:p-12">
-            <div className="grid gap-8 md:grid-cols-3">
-              <div className="md:col-span-2">
-                <span className="inline-block rounded-full bg-primary/10 px-3 py-1 text-xs font-medium text-primary">
-                  {study.category}
-                </span>
-                <h2 className="mt-3 text-2xl font-bold text-foreground">{study.title}</h2>
-                <p className="mt-2 text-muted-foreground"><strong>Challenge:</strong> {study.problem}</p>
-                <ul className="mt-4 space-y-2">
-                  {study.kpis.map((kpi) => (
-                    <li key={kpi} className="flex items-center gap-2 text-sm text-muted-foreground">
-                      <span className="h-1.5 w-1.5 rounded-full bg-primary" />
-                      {kpi}
-                    </li>
-                  ))}
-                </ul>
-              </div>
-              <div className="flex items-center justify-center">
-                <div className="text-center">
-                  <p className="text-5xl font-bold text-primary">{study.metric}</p>
-                  <p className="mt-2 text-sm text-muted-foreground">{study.result}</p>
+        {caseStudies.map((study) => {
+          const Wrapper = study.link ? Link : "div";
+          const wrapperProps = study.link ? { to: study.link } : {};
+          return (
+            <Wrapper key={study.id} {...wrapperProps as any} className={`block rounded-lg border border-border bg-card p-8 md:p-12 transition-shadow hover:shadow-lg ${study.link ? "cursor-pointer" : ""}`}>
+              <div className="grid gap-8 md:grid-cols-3">
+                <div className="md:col-span-2">
+                  <span className="inline-block rounded-full bg-primary/10 px-3 py-1 text-xs font-medium text-primary">
+                    {study.category}
+                  </span>
+                  <h2 className="mt-3 text-2xl font-bold text-foreground">{study.title}</h2>
+                  <p className="mt-2 text-muted-foreground"><strong>Challenge:</strong> {study.problem}</p>
+                  <ul className="mt-4 space-y-2">
+                    {study.kpis.map((kpi) => (
+                      <li key={kpi} className="flex items-center gap-2 text-sm text-muted-foreground">
+                        <span className="h-1.5 w-1.5 rounded-full bg-primary" />
+                        {kpi}
+                      </li>
+                    ))}
+                  </ul>
+                  {study.link && (
+                    <p className="mt-4 inline-flex items-center gap-1 text-sm font-medium text-primary">
+                      View Full Case Study <ArrowRight className="h-4 w-4" />
+                    </p>
+                  )}
+                </div>
+                <div className="flex items-center justify-center">
+                  <div className="text-center">
+                    <p className="text-5xl font-bold text-primary">{study.metric}</p>
+                    <p className="mt-2 text-sm text-muted-foreground">{study.result}</p>
+                  </div>
                 </div>
               </div>
-            </div>
-          </div>
-        ))}
+            </Wrapper>
+          );
+        })}
       </div>
     </section>
 
