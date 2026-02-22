@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import logo from "@/assets/logo.png";
 
 const footerLinks = {
   Services: [
@@ -24,9 +25,7 @@ const Footer = () => (
     <div className="container py-16">
       <div className="grid gap-12 md:grid-cols-4">
         <div>
-          <span className="text-xl font-bold tracking-tight">
-            Rank<span className="text-primary">thon</span>
-          </span>
+          <img src={logo} alt="Rankthon" className="h-8 w-auto brightness-0 invert" />
           <p className="mt-4 text-sm leading-relaxed opacity-70">
             Data-driven SEO strategies that deliver measurable results for local businesses and e-commerce brands.
           </p>
