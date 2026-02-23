@@ -5,6 +5,7 @@ import SEOHead from "@/components/SEOHead";
 import Layout from "@/components/Layout";
 import AnimatedSection from "@/components/AnimatedSection";
 import CountUp from "@/components/CountUp";
+import ClientBanner from "@/components/ClientBanner";
 import heroBg from "@/assets/hero-bg.jpg";
 import {
   MapPin,
@@ -207,6 +208,9 @@ const Index = () => {
           </div>
         </div>
       </section>
+
+      {/* Client Banner */}
+      <ClientBanner />
 
       {/* Services */}
       <section className="py-20 md:py-28" id="services">
