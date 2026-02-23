@@ -1,6 +1,6 @@
 const clients = [
   { name: "MARFOUR Law", domain: "marfrourlaw.com" },
-  { name: "Eternal Wigs", domain: "eternalwigs.co.uk" },
+  { name: "Eternal Wigs", domain: "eternalwigs.com" },
   { name: "The Blacksheep", domain: "theblacksheep.community" },
   { name: "Navigent AI", domain: "navigentai.com" },
   { name: "Levantage AI", domain: "levantage.ai" },
