@@ -2,9 +2,13 @@ import SEOHead from "@/components/SEOHead";
 import Layout from "@/components/Layout";
 import AnimatedSection from "@/components/AnimatedSection";
 import ImagePlaceholderCarousel from "@/components/ImagePlaceholderCarousel";
+import ImageCarousel from "@/components/ImageCarousel";
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { ArrowLeft, ArrowRight, TrendingUp, Users, Euro, MapPin } from "lucide-react";
+import marfourBefore1 from "@/assets/marfour-before-1.webp";
+import marfourBefore2 from "@/assets/marfour-before-2.webp";
+import marfourBefore3 from "@/assets/marfour-before-3.webp";
 
 const MarfourCaseStudy = () => (
   <Layout>
@@ -76,7 +80,11 @@ const MarfourCaseStudy = () => (
       <div className="container max-w-4xl">
         <AnimatedSection>
           <h2 className="mb-8 text-3xl font-bold text-foreground">Before Starting The SEO Campaign</h2>
-          <ImagePlaceholderCarousel count={9} label="Before SEO Campaign" />
+          <ImageCarousel images={[
+            { src: marfourBefore1, alt: "Marfour local SEO map rankings before campaign" },
+            { src: marfourBefore2, alt: "Marfour organic research positions February 2024" },
+            { src: marfourBefore3, alt: "Marfour keyword positions before SEO campaign" },
+          ]} />
         </AnimatedSection>
       </div>
     </section>
