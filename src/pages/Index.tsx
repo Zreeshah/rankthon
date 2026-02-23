@@ -78,21 +78,24 @@ const stats = [
 const caseStudies = [
   {
     category: "Local SEO",
-    title: "Multi-Location Dental Practice",
-    result: "312% increase in organic traffic",
-    metric: "+312%",
+    title: "MARFOUR Law — International Law Firm",
+    result: "200 to 10K+ monthly visitors",
+    metric: "€31,465",
+    link: "/case-studies/marfour",
   },
   {
     category: "E-commerce",
-    title: "Shopify Fashion Brand",
-    result: "$1.2M in additional annual revenue",
-    metric: "$1.2M",
+    title: "Eternal Wigs — Premium Human Hair Wigs",
+    result: "£10K to £100K+ monthly sales in 10 months",
+    metric: "£100K+",
+    link: "/case-studies/eternal-wigs",
   },
   {
-    category: "Local SEO",
-    title: "Home Services Company",
-    result: "47 keywords in top 3 positions",
-    metric: "47 #1-3",
+    category: "SEO",
+    title: "The Blacksheep — Online Education Platform",
+    result: "Zero to 60K monthly visitors",
+    metric: "60K",
+    link: "/case-studies/blacksheep",
   },
 ];
 
@@ -323,20 +326,27 @@ const Index = () => {
                 variants={itemVariants}
                 whileHover={{ y: -6 }}
                 transition={{ type: "spring", stiffness: 300 }}
-                className="rounded-lg border border-border bg-card p-8 cursor-pointer"
               >
-                <span className="inline-block rounded-full bg-primary/10 px-3 py-1 text-xs font-semibold text-primary">
-                  {study.category}
-                </span>
-                <h3 className="mt-4 text-lg font-bold text-foreground">
-                  {study.title}
-                </h3>
-                <p className="mt-2 text-3xl font-extrabold text-primary">
-                  {study.metric}
-                </p>
-                <p className="mt-1 text-sm text-muted-foreground">
-                  {study.result}
-                </p>
+                <Link
+                  to={study.link}
+                  className="block rounded-lg border border-border bg-card p-8 cursor-pointer transition-shadow hover:shadow-lg"
+                >
+                  <span className="inline-block rounded-full bg-primary/10 px-3 py-1 text-xs font-semibold text-primary">
+                    {study.category}
+                  </span>
+                  <h3 className="mt-4 text-lg font-bold text-foreground">
+                    {study.title}
+                  </h3>
+                  <p className="mt-2 text-3xl font-extrabold text-primary">
+                    {study.metric}
+                  </p>
+                  <p className="mt-1 text-sm text-muted-foreground">
+                    {study.result}
+                  </p>
+                  <span className="mt-4 inline-flex items-center text-sm font-medium text-primary">
+                    View Case Study <ArrowRight className="ml-1 h-3 w-3" />
+                  </span>
+                </Link>
               </motion.div>
             ))}
           </motion.div>
