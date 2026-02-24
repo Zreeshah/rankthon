@@ -6,18 +6,21 @@ import Layout from "@/components/Layout";
 import AnimatedSection from "@/components/AnimatedSection";
 import CountUp from "@/components/CountUp";
 import ClientBanner from "@/components/ClientBanner";
+import WhyLocalSEO from "@/components/home/WhyLocalSEO";
+import WhatMakesDifferent from "@/components/home/WhatMakesDifferent";
+import LocalSEOServices from "@/components/home/LocalSEOServices";
+import WhoWeHelp from "@/components/home/WhoWeHelp";
+import ExpectedResults from "@/components/home/ExpectedResults";
+import WhyChooseRankthon from "@/components/home/WhyChooseRankthon";
+import UrgencyCTA from "@/components/home/UrgencyCTA";
 import heroBg from "@/assets/hero-bg.jpg";
 import {
-  MapPin,
-  ShoppingCart,
-  Code,
-  FileText,
   ArrowRight,
-  TrendingUp,
-  Target,
-  BarChart3,
-  Users,
   CheckCircle,
+  Search,
+  ClipboardCheck,
+  Wrench,
+  TrendingUp,
 } from "lucide-react";
 
 const jsonLd = {
@@ -37,37 +40,6 @@ const jsonLd = {
     { "@type": "Service", name: "Content & Link Building" },
   ],
 };
-
-const services = [
-  {
-    icon: MapPin,
-    title: "Local SEO",
-    description:
-      "Dominate your local market with Google Business Profile optimization, local citations, and city-targeted landing pages.",
-    href: "/services#local-seo",
-  },
-  {
-    icon: ShoppingCart,
-    title: "E-commerce SEO",
-    description:
-      "Scale your online store's organic revenue with platform-specific strategies for Shopify, WooCommerce, and more.",
-    href: "/services#ecommerce-seo",
-  },
-  {
-    icon: Code,
-    title: "Technical SEO",
-    description:
-      "Fix what's holding your site back — Core Web Vitals, site architecture, crawlability, and indexation issues.",
-    href: "/services#technical-seo",
-  },
-  {
-    icon: FileText,
-    title: "Content & Link Building",
-    description:
-      "Earn authority with strategic content and high-quality backlinks that move the needle on rankings.",
-    href: "/services#content",
-  },
-];
 
 const stats = [
   { value: "150+", label: "Clients Served" },
@@ -101,17 +73,35 @@ const caseStudies = [
 ];
 
 const processSteps = [
-  { step: "01", title: "Audit & Discovery", description: "We analyze your current SEO landscape, competitors, and opportunities." },
-  { step: "02", title: "Strategy & Roadmap", description: "A custom plan targeting high-impact keywords and technical fixes." },
-  { step: "03", title: "Execute & Optimize", description: "We implement on-page, off-page, and technical improvements." },
-  { step: "04", title: "Report & Scale", description: "Monthly reporting with clear KPIs and scaling recommendations." },
+  {
+    step: "01",
+    icon: Search,
+    title: "Audit & Strategy",
+    description: "We analyze your website, competitors, and local search landscape.",
+  },
+  {
+    step: "02",
+    icon: Wrench,
+    title: "Optimization",
+    description: "We implement on-page, technical, and local SEO improvements.",
+  },
+  {
+    step: "03",
+    icon: ClipboardCheck,
+    title: "Authority Building",
+    description: "We strengthen your trust signals and local presence.",
+  },
+  {
+    step: "04",
+    icon: TrendingUp,
+    title: "Growth Tracking",
+    description: "We monitor rankings, traffic, calls, and conversions — continuously optimizing for better results.",
+  },
 ];
 
 const containerVariants = {
   hidden: {},
-  visible: {
-    transition: { staggerChildren: 0.12 },
-  },
+  visible: { transition: { staggerChildren: 0.12 } },
 };
 
 const itemVariants = {
@@ -127,8 +117,8 @@ const Index = () => {
   return (
     <Layout>
       <SEOHead
-        title="Rankthon — Data-Driven SEO for Local & E-commerce Businesses"
-        description="Rankthon delivers measurable SEO results for local businesses and e-commerce brands. Get more traffic, leads, and revenue with proven strategies."
+        title="Rankthon — Data-Driven Local SEO That Drives Revenue"
+        description="If your business isn't showing up on Google, your competitors are getting your customers. Rankthon helps local businesses dominate local search, generate leads, and grow revenue."
         canonical="https://rankthon.com"
         jsonLd={jsonLd}
       />
@@ -159,8 +149,8 @@ const Index = () => {
               transition={{ duration: 0.6, delay: 0.15 }}
               className="mb-6 text-4xl font-extrabold leading-tight tracking-tight text-foreground md:text-5xl lg:text-6xl text-balance"
             >
-              Rank Higher. <span className="text-primary">Convert More.</span>{" "}
-              Grow Faster.
+              If Your Business Isn't on Google, Your Competitors Are{" "}
+              <span className="text-primary">Getting Your Customers.</span>
             </motion.h1>
             <motion.p
               initial={{ opacity: 0, y: 30 }}
@@ -168,9 +158,9 @@ const Index = () => {
               transition={{ duration: 0.6, delay: 0.3 }}
               className="mx-auto mb-8 max-w-2xl text-lg leading-relaxed text-muted-foreground md:text-xl"
             >
-              We build data-driven SEO strategies for local businesses and
-              e-commerce brands that deliver measurable traffic, leads, and
-              revenue growth.
+              At Rankthon, we help local businesses dominate local search results,
+              generate qualified leads, and turn online visibility into real
+              revenue. We specialize in Local SEO that drives measurable growth.
             </motion.p>
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -212,65 +202,27 @@ const Index = () => {
       {/* Client Banner */}
       <ClientBanner />
 
-      {/* Services */}
-      <section className="py-20 md:py-28" id="services">
-        <div className="container">
-          <AnimatedSection className="mx-auto mb-16 max-w-2xl text-center">
-            <p className="mb-3 text-sm font-semibold uppercase tracking-widest text-primary">
-              What We Do
-            </p>
-            <h2 className="mb-4 text-3xl font-extrabold tracking-tight text-foreground md:text-4xl">
-              SEO Services That Move the Needle
-            </h2>
-            <p className="text-muted-foreground">
-              We focus on the strategies that actually drive business growth — not
-              vanity metrics.
-            </p>
-          </AnimatedSection>
-          <motion.div
-            variants={containerVariants}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, margin: "-60px" }}
-            className="grid gap-8 md:grid-cols-2"
-          >
-            {services.map((service) => (
-              <motion.div key={service.title} variants={itemVariants}>
-                <Link
-                  to={service.href}
-                  className="group flex flex-col rounded-lg border border-border bg-card p-8 transition-all hover:border-primary/40 hover:shadow-lg hover:-translate-y-1 duration-300"
-                >
-                  <motion.div
-                    whileHover={{ scale: 1.1, rotate: -5 }}
-                    transition={{ type: "spring", stiffness: 300 }}
-                  >
-                    <service.icon className="mb-4 h-8 w-8 text-primary" />
-                  </motion.div>
-                  <h3 className="mb-2 text-xl font-bold text-foreground group-hover:text-primary transition-colors">
-                    {service.title}
-                  </h3>
-                  <p className="text-muted-foreground leading-relaxed">
-                    {service.description}
-                  </p>
-                  <span className="mt-4 inline-flex items-center text-sm font-medium text-primary opacity-0 transition-opacity group-hover:opacity-100">
-                    Learn more <ArrowRight className="ml-1 h-3 w-3" />
-                  </span>
-                </Link>
-              </motion.div>
-            ))}
-          </motion.div>
-        </div>
-      </section>
+      {/* Why Local SEO Matters */}
+      <WhyLocalSEO />
+
+      {/* What Makes Rankthon Different */}
+      <WhatMakesDifferent />
+
+      {/* Our Local SEO Services */}
+      <LocalSEOServices />
+
+      {/* Who We Help */}
+      <WhoWeHelp />
 
       {/* Process */}
-      <section className="bg-section-alt py-20 md:py-28">
+      <section className="py-20 md:py-28">
         <div className="container">
           <AnimatedSection className="mx-auto mb-16 max-w-2xl text-center">
             <p className="mb-3 text-sm font-semibold uppercase tracking-widest text-primary">
               Our Process
             </p>
             <h2 className="mb-4 text-3xl font-extrabold tracking-tight text-foreground md:text-4xl">
-              A Proven System for SEO Growth
+              A Proven System for Local SEO Growth
             </h2>
           </AnimatedSection>
           <motion.div
@@ -289,7 +241,8 @@ const Index = () => {
                 <span className="text-5xl font-black text-primary/15">
                   {step.step}
                 </span>
-                <h3 className="mt-2 text-lg font-bold text-foreground">
+                <step.icon className="mx-auto mt-2 h-8 w-8 text-primary md:mx-0" />
+                <h3 className="mt-3 text-lg font-bold text-foreground">
                   {step.title}
                 </h3>
                 <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
@@ -306,8 +259,11 @@ const Index = () => {
         </div>
       </section>
 
+      {/* Expected Results */}
+      <ExpectedResults />
+
       {/* Case Studies Teaser */}
-      <section className="py-20 md:py-28">
+      <section className="bg-section-alt py-20 md:py-28">
         <div className="container">
           <AnimatedSection className="mx-auto mb-16 max-w-2xl text-center">
             <p className="mb-3 text-sm font-semibold uppercase tracking-widest text-primary">
@@ -364,93 +320,33 @@ const Index = () => {
         </div>
       </section>
 
-      {/* Trust / Why Us */}
-      <section className="bg-section-alt py-20 md:py-28">
-        <div className="container">
-          <div className="grid gap-12 md:grid-cols-2 md:items-center">
-            <AnimatedSection direction="left">
-              <p className="mb-3 text-sm font-semibold uppercase tracking-widest text-primary">
-                Why Rankthon
-              </p>
-              <h2 className="mb-6 text-3xl font-extrabold tracking-tight text-foreground md:text-4xl">
-                Your Growth Partner, Not Just Another Agency
-              </h2>
-              <ul className="space-y-4">
-                {[
-                  "Transparent reporting with real-time dashboards",
-                  "No long-term contracts — results keep you",
-                  "Dedicated account manager for every client",
-                  "Proven track record across 150+ businesses",
-                  "Focus on ROI, not just rankings",
-                ].map((item, i) => (
-                  <motion.li
-                    key={item}
-                    initial={{ opacity: 0, x: -20 }}
-                    whileInView={{ opacity: 1, x: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ delay: i * 0.1, duration: 0.4 }}
-                    className="flex items-start gap-3"
-                  >
-                    <CheckCircle className="mt-0.5 h-5 w-5 shrink-0 text-primary" />
-                    <span className="text-muted-foreground">{item}</span>
-                  </motion.li>
-                ))}
-              </ul>
-            </AnimatedSection>
-            <motion.div
-              variants={containerVariants}
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true }}
-              className="grid grid-cols-2 gap-4"
-            >
-              {[
-                { icon: TrendingUp, label: "Traffic Growth" },
-                { icon: Target, label: "Keyword Rankings" },
-                { icon: BarChart3, label: "Revenue Impact" },
-                { icon: Users, label: "Lead Generation" },
-              ].map((item) => (
-                <motion.div
-                  key={item.label}
-                  variants={itemVariants}
-                  whileHover={{ scale: 1.05, borderColor: "hsl(224 85% 60% / 0.4)" }}
-                  className="flex flex-col items-center rounded-lg border border-border bg-card p-6 text-center transition-shadow hover:shadow-md"
-                >
-                  <item.icon className="mb-3 h-8 w-8 text-primary" />
-                  <span className="text-sm font-semibold text-foreground">
-                    {item.label}
-                  </span>
-                </motion.div>
-              ))}
-            </motion.div>
-          </div>
-        </div>
-      </section>
+      {/* Why Businesses Choose Rankthon */}
+      <WhyChooseRankthon />
 
-      {/* CTA */}
-      <section className="bg-foreground py-20 text-background md:py-28">
+      {/* Ready to Dominate CTA */}
+      <section className="py-20 md:py-28">
         <div className="container">
           <AnimatedSection className="mx-auto max-w-2xl text-center">
-            <h2 className="mb-4 text-3xl font-extrabold tracking-tight md:text-4xl">
-              Ready to Grow Your Organic Traffic?
+            <h2 className="mb-4 text-3xl font-extrabold tracking-tight text-foreground md:text-4xl">
+              Ready to Dominate Your Local Market?
             </h2>
-            <p className="mb-8 text-lg opacity-70">
-              Get a free, no-obligation SEO audit and discover exactly what's
-              holding your website back.
+            <p className="mb-8 text-lg text-muted-foreground">
+              If you're serious about growth, it's time to invest in visibility.
+              Let Rankthon help you rank higher, get more leads, and grow
+              consistently.
             </p>
-            <Button
-              size="lg"
-              asChild
-              className="bg-primary text-primary-foreground hover:bg-primary/90"
-            >
+            <Button size="lg" asChild>
               <Link to="/contact">
-                Claim Your Free SEO Audit
+                Get Your Free SEO Audit
                 <ArrowRight className="ml-2 h-4 w-4" />
               </Link>
             </Button>
           </AnimatedSection>
         </div>
       </section>
+
+      {/* Urgency CTA */}
+      <UrgencyCTA />
     </Layout>
   );
 };
