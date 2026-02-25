@@ -4,20 +4,50 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import SEOHead from "@/components/SEOHead";
 import Layout from "@/components/Layout";
-import { Mail, Phone, MapPin, ArrowRight, CheckCircle } from "lucide-react";
+import { Mail, Phone, MapPin, ArrowRight, CheckCircle, Loader2 } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
+import { supabase } from "@/integrations/supabase/client";
 
 const Contact = () => {
   const { toast } = useToast();
   const [submitted, setSubmitted] = useState(false);
+  const [loading, setLoading] = useState(false);
 
-  const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    setSubmitted(true);
-    toast({
-      title: "Request received!",
-      description: "We'll get back to you within 24 hours with your free SEO audit.",
-    });
+    setLoading(true);
+
+    const form = e.currentTarget;
+    const formData = new FormData(form);
+
+    try {
+      const { data, error } = await supabase.functions.invoke("send-contact-inquiry", {
+        body: {
+          name: formData.get("name"),
+          email: formData.get("email"),
+          website: formData.get("website"),
+          business: formData.get("business"),
+          message: formData.get("message"),
+        },
+      });
+
+      if (error) throw error;
+
+      setSubmitted(true);
+      toast({
+        title: "Request received!",
+        description: "We'll get back to you within 24 hours with your free SEO audit.",
+      });
+    } catch (err) {
+      console.error(err);
+      toast({
+        title: "Something went wrong",
+        description: "Please try again or email us directly at hello@rankthon.com.",
+        variant: "destructive",
+      });
+    } finally {
+      setLoading(false);
+    }
   };
 
   const jsonLd = {
@@ -75,13 +105,13 @@ const Contact = () => {
                       <label htmlFor="name" className="mb-2 block text-sm font-medium text-foreground">
                         Full Name *
                       </label>
-                      <Input id="name" placeholder="Abuzar" required />
+                      <Input id="name" name="name" placeholder="Abuzar" required />
                     </div>
                     <div>
                       <label htmlFor="email" className="mb-2 block text-sm font-medium text-foreground">
                         Email *
                       </label>
-                      <Input id="email" type="email" placeholder="you@company.com" required />
+                      <Input id="email" name="email" type="email" placeholder="you@company.com" required />
                     </div>
                   </div>
                   <div className="grid gap-4 sm:grid-cols-2">
@@ -89,13 +119,13 @@ const Contact = () => {
                       <label htmlFor="website" className="mb-2 block text-sm font-medium text-foreground">
                         Website URL *
                       </label>
-                      <Input id="website" placeholder="https://yoursite.com" required />
+                      <Input id="website" name="website" placeholder="https://yoursite.com" required />
                     </div>
                     <div>
                       <label htmlFor="business" className="mb-2 block text-sm font-medium text-foreground">
                         Business Type
                       </label>
-                      <Input id="business" placeholder="E-commerce, Local, SaaS..." />
+                      <Input id="business" name="business" placeholder="E-commerce, Local, SaaS..." />
                     </div>
                   </div>
                   <div>
@@ -104,11 +134,13 @@ const Contact = () => {
                     </label>
                     <Textarea
                       id="message"
+                      name="message"
                       placeholder="What are your biggest SEO challenges? What results are you looking for?"
                       rows={5}
                     />
                   </div>
-                  <Button type="submit" size="lg" className="w-full sm:w-auto">
+                  <Button type="submit" size="lg" className="w-full sm:w-auto" disabled={loading}>
+                    {loading ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : null}
                     Request Free Audit <ArrowRight className="ml-2 h-4 w-4" />
                   </Button>
                   <p className="text-xs text-muted-foreground">
