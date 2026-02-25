@@ -62,6 +62,23 @@ const servicesData = [
     ],
   },
   {
+    id: "gmb-optimization",
+    icon: MapPin,
+    title: "Google Business Profile Optimization",
+    tagline: "Dominate the Map Pack",
+    description:
+      "Your Google Business Profile is the most powerful local ranking asset you own. We optimize every ranking factor to increase visibility, boost rankings, and turn profile views into real leads.",
+    features: [
+      "Profile setup, verification & category strategy",
+      "Business description & service optimization",
+      "Image & media geo-tagging guidance",
+      "Google Posts & Q&A optimization",
+      "Review generation & reputation strategy",
+      "Competitive positioning & ongoing support",
+    ],
+    link: "/services/gmb-optimization",
+  },
+  {
     id: "content",
     icon: FileText,
     title: "Content & Link Building",
@@ -125,7 +142,7 @@ const Services = () => (
                 {service.description}
               </p>
               <Button asChild>
-                <Link to="/contact">
+                <Link to={service.link || "/contact"}>
                   Get Started <ArrowRight className="ml-2 h-4 w-4" />
                 </Link>
               </Button>
