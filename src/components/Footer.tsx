@@ -6,6 +6,7 @@ const footerLinks = {
     { label: "Local SEO", href: "/services#local-seo" },
     { label: "E-commerce SEO", href: "/services#ecommerce-seo" },
     { label: "WordPress & Technical SEO", href: "/services#technical-seo" },
+    { label: "GMB Optimization", href: "/services/gmb-optimization" },
     { label: "Content & Link Building", href: "/services#content" },
   ],
   Company: [

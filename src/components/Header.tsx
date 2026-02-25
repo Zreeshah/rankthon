@@ -8,6 +8,7 @@ import logo from "@/assets/logo.png";
 const serviceSubLinks = [
   { label: "All Services", href: "/services" },
   { label: "Local Citations", href: "/services/local-citations" },
+  { label: "GMB Optimization", href: "/services/gmb-optimization" },
 ];
 
 const navLinks = [
