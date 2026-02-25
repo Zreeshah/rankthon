@@ -21,7 +21,7 @@ const footerLinks = {
 };
 
 const Footer = () => (
-  <footer className="border-t border-border bg-foreground text-background">
+  <footer className="border-t border-border bg-foreground text-background dark:bg-card dark:text-foreground">
     <div className="container py-16">
       <div className="grid gap-12 md:grid-cols-4">
         <div>

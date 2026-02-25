@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import ThemeToggle from "@/components/ThemeToggle";
 import logo from "@/assets/logo.png";
 
 const navLinks = [
@@ -21,7 +22,7 @@ const Header = () => {
     <header className="sticky top-0 z-50 border-b border-border bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/80">
       <div className="container flex h-16 items-center justify-between">
         <Link to="/" className="flex items-center gap-2">
-          <img src={logo} alt="Rankthon" className="h-8 w-auto md:h-10" />
+          <img src={logo} alt="Rankthon" className="h-8 w-auto md:h-10 dark:brightness-0 dark:invert" />
         </Link>
 
         {/* Desktop Nav */}
@@ -41,7 +42,8 @@ const Header = () => {
           ))}
         </nav>
 
-        <div className="hidden md:block">
+        <div className="hidden items-center gap-2 md:flex">
+          <ThemeToggle />
           <Button asChild>
             <Link to="/contact">Free SEO Audit</Link>
           </Button>
@@ -75,11 +77,14 @@ const Header = () => {
                 {link.label}
               </Link>
             ))}
-            <Button asChild className="mt-2 w-full">
-              <Link to="/contact" onClick={() => setMobileOpen(false)}>
-                Free SEO Audit
-              </Link>
-            </Button>
+            <div className="flex items-center gap-3 mt-2">
+              <ThemeToggle />
+              <Button asChild className="flex-1">
+                <Link to="/contact" onClick={() => setMobileOpen(false)}>
+                  Free SEO Audit
+                </Link>
+              </Button>
+            </div>
           </nav>
         </div>
       )}

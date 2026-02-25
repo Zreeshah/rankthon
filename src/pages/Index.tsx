@@ -183,7 +183,7 @@ const Index = () => {
       </section>
 
       {/* Stats Bar */}
-      <section className="border-b border-border bg-foreground text-background">
+      <section className="border-b border-border bg-foreground text-background dark:bg-card dark:text-foreground">
         <div className="container py-10">
           <div className="grid grid-cols-2 gap-8 md:grid-cols-4">
             {stats.map((stat) => (

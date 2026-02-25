@@ -4,7 +4,7 @@ import AnimatedSection from "@/components/AnimatedSection";
 import { ArrowRight } from "lucide-react";
 
 const UrgencyCTA = () => (
-  <section className="bg-foreground py-20 text-background md:py-28">
+  <section className="bg-foreground py-20 text-background dark:bg-card dark:text-foreground md:py-28">
     <div className="container">
       <AnimatedSection className="mx-auto max-w-2xl text-center">
         <p className="mb-3 text-sm font-semibold uppercase tracking-widest text-primary">
