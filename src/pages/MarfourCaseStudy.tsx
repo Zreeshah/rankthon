@@ -9,6 +9,8 @@ import { ArrowLeft, ArrowRight, TrendingUp, Users, Euro, MapPin } from "lucide-r
 import marfourBefore1 from "@/assets/marfour-before-1.webp";
 import marfourBefore2 from "@/assets/marfour-before-2.webp";
 import marfourBefore3 from "@/assets/marfour-before-3.webp";
+import marfour1month1 from "@/assets/marfour-1month-1.webp";
+import marfour1month2 from "@/assets/marfour-1month-2.webp";
 
 const MarfourCaseStudy = () => (
   <Layout>
@@ -171,8 +173,10 @@ const MarfourCaseStudy = () => (
         "Improved rankings for several local and informational keywords.",
         "Gained better visibility in local search results across Barcelona.",
       ]}
-      imageCount={6}
-      imageLabel="Results After 1 Month – March 2024"
+      images={[
+        { src: marfour1month1, alt: "Marfour organic research positions February 2024" },
+        { src: marfour1month2, alt: "Marfour Google Search Console performance February 2024" },
+      ]}
     />
 
     {/* Results After 2 Months */}
@@ -315,6 +319,7 @@ const ResultsSection = ({
   results,
   imageCount,
   imageLabel,
+  images,
   alt = false,
 }: {
   title: string;
@@ -322,8 +327,9 @@ const ResultsSection = ({
   intro: string;
   actions: string[];
   results: string[];
-  imageCount: number;
-  imageLabel: string;
+  imageCount?: number;
+  imageLabel?: string;
+  images?: { src: string; alt: string }[];
   alt?: boolean;
 }) => (
   <section className={alt ? "bg-section-alt py-16 md:py-24" : "py-16 md:py-24"}>
@@ -357,7 +363,11 @@ const ResultsSection = ({
           </ul>
         </div>
 
-        <ImagePlaceholderCarousel count={imageCount} label={imageLabel} />
+        {images ? (
+          <ImageCarousel images={images} />
+        ) : imageCount && imageLabel ? (
+          <ImagePlaceholderCarousel count={imageCount} label={imageLabel} />
+        ) : null}
       </AnimatedSection>
     </div>
   </section>
