@@ -11,6 +11,7 @@ import marfourBefore2 from "@/assets/marfour-before-2.webp";
 import marfourBefore3 from "@/assets/marfour-before-3.webp";
 import marfour1month1 from "@/assets/marfour-1month-1.webp";
 import marfour1month2 from "@/assets/marfour-1month-2.webp";
+import marfour2month1 from "@/assets/marfour-2month-1.webp";
 
 const MarfourCaseStudy = () => (
   <Layout>
@@ -194,8 +195,9 @@ const MarfourCaseStudy = () => (
         "SEMrush underreported traffic (~700), not reflecting real-time performance.",
         "Gained stronger visibility across mid-competition immigration-related queries.",
       ]}
-      imageCount={1}
-      imageLabel="Results After 2 Months – April 2024"
+      images={[
+        { src: marfour2month1, alt: "Marfour Google Search Console performance April 2024" },
+      ]}
       alt
     />
 
