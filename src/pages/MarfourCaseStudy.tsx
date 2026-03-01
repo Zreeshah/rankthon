@@ -22,6 +22,11 @@ import marfour6month1 from "@/assets/marfour-6month-1.webp";
 import marfour6month2 from "@/assets/marfour-6month-2.webp";
 import marfour6month3 from "@/assets/marfour-6month-3.webp";
 import marfour6month4 from "@/assets/marfour-6month-4.webp";
+import marfour9month1 from "@/assets/marfour-9month-1.webp";
+import marfour9month2 from "@/assets/marfour-9month-2.webp";
+import marfour9month3 from "@/assets/marfour-9month-3.webp";
+import marfour9month4 from "@/assets/marfour-9month-4.webp";
+import marfour9month5 from "@/assets/marfour-9month-5.webp";
 
 const MarfourCaseStudy = () => (
   <Layout>
@@ -295,8 +300,13 @@ const MarfourCaseStudy = () => (
         "Significant boost in calls and inquiries from Google Maps and local search.",
         "Established Marfour as a trusted topical authority in immigration law across Spain.",
       ]}
-      imageCount={15}
-      imageLabel="Results After 9 Months – November 2024"
+      images={[
+        { src: marfour9month1, alt: "Marfour SEMrush domain overview November 2024" },
+        { src: marfour9month2, alt: "Marfour Google Search Console performance November 2024" },
+        { src: marfour9month3, alt: "Marfour SEMrush organic research positions November 2024" },
+        { src: marfour9month4, alt: "Marfour Google Business Profile interactions November 2024" },
+        { src: marfour9month5, alt: "Marfour Google Business Profile website clicks November 2024" },
+      ]}
       alt
     />
 
