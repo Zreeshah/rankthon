@@ -14,6 +14,10 @@ import marfour1month2 from "@/assets/marfour-1month-2.webp";
 import marfour2month1 from "@/assets/marfour-2month-1.webp";
 import marfour4month1 from "@/assets/marfour-4month-1.webp";
 import marfour4month2 from "@/assets/marfour-4month-2.webp";
+import marfour5month1 from "@/assets/marfour-5month-1.webp";
+import marfour5month2 from "@/assets/marfour-5month-2.webp";
+import marfour5month3 from "@/assets/marfour-5month-3.webp";
+import marfour5month4 from "@/assets/marfour-5month-4.webp";
 
 const MarfourCaseStudy = () => (
   <Layout>
@@ -239,8 +243,12 @@ const MarfourCaseStudy = () => (
         "Ranked prominently for key local intent keywords in Barcelona and surrounding areas.",
         "Increased inquiries and calls from Google Maps and local search results.",
       ]}
-      imageCount={12}
-      imageLabel="Results After 5 Months – July 2024"
+      images={[
+        { src: marfour5month1, alt: "Marfour SEMrush domain overview July 2024" },
+        { src: marfour5month2, alt: "Marfour Google Search Console performance July 2024" },
+        { src: marfour5month3, alt: "Marfour SEO keyword rankings July 2024" },
+        { src: marfour5month4, alt: "Marfour Google Business Profile calls July 2024" },
+      ]}
       alt
     />
 
