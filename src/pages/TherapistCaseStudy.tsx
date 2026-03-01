@@ -5,6 +5,7 @@ import ImagePlaceholderCarousel from "@/components/ImagePlaceholderCarousel";
 import ImageCarousel from "@/components/ImageCarousel";
 import therapistBeforeAuckland from "@/assets/therapist-before-auckland.webp";
 import therapistCounsellingNearMe from "@/assets/therapist-counselling-near-me.webp";
+import therapistNearMeAuckland from "@/assets/therapist-near-me-auckland.webp";
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { ArrowLeft, ArrowRight, TrendingUp, Search, MapPin } from "lucide-react";
@@ -264,7 +265,7 @@ const TherapistCaseStudy = () => (
       <div className="container max-w-4xl">
         <AnimatedSection>
           <h2 className="mb-8 text-3xl font-bold text-foreground">Therapist Near Me Auckland</h2>
-          <ImagePlaceholderCarousel count={1} label="Therapist Near Me Auckland — Rankings" />
+          <ImageCarousel images={[{ src: therapistNearMeAuckland, alt: "Conscious Counselling local map rankings - therapist near me Auckland - avg rank 6.72" }]} />
         </AnimatedSection>
       </div>
     </section>
