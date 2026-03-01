@@ -27,6 +27,10 @@ import marfour9month2 from "@/assets/marfour-9month-2.webp";
 import marfour9month3 from "@/assets/marfour-9month-3.webp";
 import marfour9month4 from "@/assets/marfour-9month-4.webp";
 import marfour9month5 from "@/assets/marfour-9month-5.webp";
+import marfourFinal1 from "@/assets/marfour-final-1.webp";
+import marfourFinal2 from "@/assets/marfour-final-2.webp";
+import marfourFinal3 from "@/assets/marfour-final-3.webp";
+import marfourFinal4 from "@/assets/marfour-final-4.webp";
 
 const MarfourCaseStudy = () => (
   <Layout>
@@ -315,7 +319,12 @@ const MarfourCaseStudy = () => (
       <div className="container max-w-4xl">
         <AnimatedSection>
           <h2 className="mb-8 text-3xl font-bold text-foreground">Final Results</h2>
-          <ImagePlaceholderCarousel count={12} label="Final Results" />
+          <ImageCarousel images={[
+            { src: marfourFinal1, alt: "Marfour SEMrush 10K+ organic traffic January 2025" },
+            { src: marfourFinal2, alt: "Marfour local map rankings Barcelona - avg rank 2.31" },
+            { src: marfourFinal3, alt: "Marfour local map pack keywords after 2 months" },
+            { src: marfourFinal4, alt: "Marfour sales revenue €31,465" },
+          ]} />
         </AnimatedSection>
       </div>
     </section>
