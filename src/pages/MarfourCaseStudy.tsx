@@ -18,6 +18,10 @@ import marfour5month1 from "@/assets/marfour-5month-1.webp";
 import marfour5month2 from "@/assets/marfour-5month-2.webp";
 import marfour5month3 from "@/assets/marfour-5month-3.webp";
 import marfour5month4 from "@/assets/marfour-5month-4.webp";
+import marfour6month1 from "@/assets/marfour-6month-1.webp";
+import marfour6month2 from "@/assets/marfour-6month-2.webp";
+import marfour6month3 from "@/assets/marfour-6month-3.webp";
+import marfour6month4 from "@/assets/marfour-6month-4.webp";
 
 const MarfourCaseStudy = () => (
   <Layout>
@@ -267,8 +271,12 @@ const MarfourCaseStudy = () => (
         "Massive spike in local phone calls and form submissions, especially from Google Maps.",
         "Significant rise in sales and booked consultations, establishing Marfour as a top local authority in immigration law.",
       ]}
-      imageCount={12}
-      imageLabel="Results After 6 Months – August 2024"
+      images={[
+        { src: marfour6month1, alt: "Marfour SEMrush organic research August 2024" },
+        { src: marfour6month2, alt: "Marfour Google Search Console performance August 2024" },
+        { src: marfour6month3, alt: "Marfour Google Business Profile interactions August 2024" },
+        { src: marfour6month4, alt: "Marfour Google Business Profile calls August 2024" },
+      ]}
     />
 
     {/* Results After 9 Months */}
