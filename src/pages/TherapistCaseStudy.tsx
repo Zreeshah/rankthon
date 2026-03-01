@@ -2,6 +2,8 @@ import SEOHead from "@/components/SEOHead";
 import Layout from "@/components/Layout";
 import AnimatedSection from "@/components/AnimatedSection";
 import ImagePlaceholderCarousel from "@/components/ImagePlaceholderCarousel";
+import ImageCarousel from "@/components/ImageCarousel";
+import therapistBeforeAuckland from "@/assets/therapist-before-auckland.webp";
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { ArrowLeft, ArrowRight, TrendingUp, Search, MapPin } from "lucide-react";
@@ -89,7 +91,7 @@ const TherapistCaseStudy = () => (
       <div className="container max-w-4xl">
         <AnimatedSection>
           <h2 className="mb-8 text-3xl font-bold text-foreground">Before Starting The SEO Campaign</h2>
-          <ImagePlaceholderCarousel count={1} label="Before SEO Campaign — Therapist in Auckland" />
+          <ImageCarousel images={[{ src: therapistBeforeAuckland, alt: "Conscious Counselling local map rankings before SEO - avg rank 20+ in Auckland" }]} />
         </AnimatedSection>
       </div>
     </section>
