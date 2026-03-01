@@ -3,6 +3,7 @@ import Layout from "@/components/Layout";
 import AnimatedSection from "@/components/AnimatedSection";
 import ImageCarousel from "@/components/ImageCarousel";
 import eternalwigsAfterSeo from "@/assets/eternalwigs-after-seo.webp";
+import eternalwigsSalesComparison from "@/assets/eternalwigs-sales-comparison.webp";
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { ArrowLeft, ArrowRight, TrendingUp, ShoppingCart, Users, BarChart3 } from "lucide-react";
@@ -202,6 +203,15 @@ const EternalWigsCaseStudy = () => (
       </div>
     </section>
 
+    {/* Sales Comparison */}
+    <section className="bg-section-alt py-16 md:py-24">
+      <div className="container max-w-4xl">
+        <AnimatedSection>
+          <h2 className="mb-8 text-3xl font-bold text-foreground">Sales Comparison</h2>
+          <ImageCarousel images={[{ src: eternalwigsSalesComparison, alt: "Eternal Wigs ecommerce purchases sales comparison - £110K revenue, 933% growth" }]} />
+        </AnimatedSection>
+      </div>
+    </section>
 
     {/* Conclusion */}
     <section className="py-16 md:py-24">
