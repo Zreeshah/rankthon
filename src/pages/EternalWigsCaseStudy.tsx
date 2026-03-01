@@ -1,7 +1,8 @@
 import SEOHead from "@/components/SEOHead";
 import Layout from "@/components/Layout";
 import AnimatedSection from "@/components/AnimatedSection";
-import ImagePlaceholderCarousel from "@/components/ImagePlaceholderCarousel";
+import ImageCarousel from "@/components/ImageCarousel";
+import eternalwigsAfterSeo from "@/assets/eternalwigs-after-seo.webp";
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { ArrowLeft, ArrowRight, TrendingUp, ShoppingCart, Users, BarChart3 } from "lucide-react";
@@ -89,7 +90,7 @@ const EternalWigsCaseStudy = () => (
       <div className="container max-w-4xl">
         <AnimatedSection>
           <h2 className="mb-8 text-3xl font-bold text-foreground">After Starting The SEO Campaign</h2>
-          <ImagePlaceholderCarousel count={1} label="After Starting SEO Campaign" />
+          <ImageCarousel images={[{ src: eternalwigsAfterSeo, alt: "Eternal Wigs Google Search Console performance comparison Dec 2023 vs Oct 2024" }]} />
         </AnimatedSection>
       </div>
     </section>
@@ -201,15 +202,6 @@ const EternalWigsCaseStudy = () => (
       </div>
     </section>
 
-    {/* Sales Comparison */}
-    <section className="bg-section-alt py-16 md:py-24">
-      <div className="container max-w-4xl">
-        <AnimatedSection>
-          <h2 className="mb-8 text-3xl font-bold text-foreground">Sales Comparison</h2>
-          <ImagePlaceholderCarousel count={1} label="Sales Comparison" />
-        </AnimatedSection>
-      </div>
-    </section>
 
     {/* Conclusion */}
     <section className="py-16 md:py-24">
