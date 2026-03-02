@@ -13,6 +13,7 @@ import WhoWeHelp from "@/components/home/WhoWeHelp";
 import ExpectedResults from "@/components/home/ExpectedResults";
 import WhyChooseRankthon from "@/components/home/WhyChooseRankthon";
 import UrgencyCTA from "@/components/home/UrgencyCTA";
+import SelectedWorks from "@/components/home/SelectedWorks";
 import heroBg from "@/assets/hero-bg.jpg";
 import {
   ArrowRight,
@@ -262,63 +263,8 @@ const Index = () => {
       {/* Expected Results */}
       <ExpectedResults />
 
-      {/* Case Studies Teaser */}
-      <section className="bg-section-alt py-20 md:py-28">
-        <div className="container">
-          <AnimatedSection className="mx-auto mb-16 max-w-2xl text-center">
-            <p className="mb-3 text-sm font-semibold uppercase tracking-widest text-primary">
-              Results
-            </p>
-            <h2 className="mb-4 text-3xl font-extrabold tracking-tight text-foreground md:text-4xl">
-              Real Results for Real Businesses
-            </h2>
-          </AnimatedSection>
-          <motion.div
-            variants={containerVariants}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, margin: "-60px" }}
-            className="grid gap-8 md:grid-cols-3"
-          >
-            {caseStudies.map((study) => (
-              <motion.div
-                key={study.title}
-                variants={itemVariants}
-                whileHover={{ y: -6 }}
-                transition={{ type: "spring", stiffness: 300 }}
-              >
-                <Link
-                  to={study.link}
-                  className="block rounded-lg border border-border bg-card p-8 cursor-pointer transition-shadow hover:shadow-lg"
-                >
-                  <span className="inline-block rounded-full bg-primary/10 px-3 py-1 text-xs font-semibold text-primary">
-                    {study.category}
-                  </span>
-                  <h3 className="mt-4 text-lg font-bold text-foreground">
-                    {study.title}
-                  </h3>
-                  <p className="mt-2 text-3xl font-extrabold text-primary">
-                    {study.metric}
-                  </p>
-                  <p className="mt-1 text-sm text-muted-foreground">
-                    {study.result}
-                  </p>
-                  <span className="mt-4 inline-flex items-center text-sm font-medium text-primary">
-                    View Case Study <ArrowRight className="ml-1 h-3 w-3" />
-                  </span>
-                </Link>
-              </motion.div>
-            ))}
-          </motion.div>
-          <AnimatedSection delay={0.3} className="mt-12 text-center">
-            <Button variant="outline" asChild>
-              <Link to="/case-studies">
-                View All Case Studies <ArrowRight className="ml-2 h-4 w-4" />
-              </Link>
-            </Button>
-          </AnimatedSection>
-        </div>
-      </section>
+      {/* Selected Works */}
+      <SelectedWorks />
 
       {/* Why Businesses Choose Rankthon */}
       <WhyChooseRankthon />
