@@ -4,6 +4,7 @@ import AnimatedSection from "@/components/AnimatedSection";
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { ArrowLeft, ArrowRight, TrendingUp, Search, Hotel } from "lucide-react";
+import roomzzzHero from "@/assets/roomzzz-hero.webp";
 
 const RoomzzzCaseStudy = () => (
   <Layout>
@@ -51,6 +52,12 @@ const RoomzzzCaseStudy = () => (
                 <p className="mt-1 text-sm text-background/60">{item.label}</p>
               </div>
             ))}
+          </div>
+        </AnimatedSection>
+
+        <AnimatedSection delay={0.3}>
+          <div className="mt-12 overflow-hidden rounded-lg border border-background/10">
+            <img src={roomzzzHero} alt="Roomzzz Aparthotels website screenshot" className="w-full object-cover" loading="lazy" />
           </div>
         </AnimatedSection>
       </div>
