@@ -5,6 +5,7 @@ import { Textarea } from "@/components/ui/textarea";
 import SEOHead from "@/components/SEOHead";
 import Layout from "@/components/Layout";
 import { Mail, Phone, MapPin, ArrowRight, CheckCircle, Loader2 } from "lucide-react";
+import Testimonials from "@/components/Testimonials";
 import { useToast } from "@/hooks/use-toast";
 import { supabase } from "@/integrations/supabase/client";
 
@@ -186,6 +187,9 @@ const Contact = () => {
           </div>
         </div>
       </section>
+
+      {/* Testimonials */}
+      <Testimonials />
     </Layout>
   );
 };
