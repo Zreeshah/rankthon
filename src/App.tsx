@@ -12,7 +12,7 @@ import GMBOptimization from "./pages/GMBOptimization";
 import About from "./pages/About";
 import Contact from "./pages/Contact";
 import CaseStudies from "./pages/CaseStudies";
-import Blog from "./pages/Blog";
+
 import MarfourCaseStudy from "./pages/MarfourCaseStudy";
 import TherapistCaseStudy from "./pages/TherapistCaseStudy";
 import EternalWigsCaseStudy from "./pages/EternalWigsCaseStudy";
@@ -45,7 +45,7 @@ const App = () => (
             <Route path="/case-studies/eternal-wigs" element={<EternalWigsCaseStudy />} />
             <Route path="/case-studies/roomzzz" element={<RoomzzzCaseStudy />} />
             <Route path="/case-studies/blacksheep" element={<BlacksheepCaseStudy />} />
-            <Route path="/blog" element={<Blog />} />
+            
             <Route path="/privacy" element={<PrivacyPolicy />} />
             <Route path="/terms" element={<TermsOfService />} />
             <Route path="*" element={<NotFound />} />
