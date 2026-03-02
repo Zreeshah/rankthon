@@ -4,6 +4,7 @@ import AnimatedSection from "@/components/AnimatedSection";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import maryemAvatar from "@/assets/maryem-essadik.webp";
 import minkeAvatar from "@/assets/minke-trump.webp";
+import funmiAvatar from "@/assets/funmi-eternal-wigs.webp";
 
 const testimonials = [
 {
@@ -35,7 +36,7 @@ const testimonials = [
   "Rankthon transformed our e-commerce store. Sales went from £10K to over £100K monthly — all through organic search. Absolutely phenomenal work.",
   name: "Funmi",
   role: "Eternal Wigs",
-  avatar: "",
+  avatar: funmiAvatar,
   stars: 5
 }];
 
