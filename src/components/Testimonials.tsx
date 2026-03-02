@@ -108,12 +108,15 @@ const Testimonials = () => (
               "{t.quote}"
             </p>
             <div className="flex items-center gap-3 border-t border-border pt-4">
-              <Avatar className="h-10 w-10">
-                <AvatarImage src={t.avatar} alt={t.name} />
-                <AvatarFallback className="bg-primary/10 text-primary text-sm font-bold">
-                  {t.name.charAt(0)}
-                </AvatarFallback>
-              </Avatar>
+            {t.avatar ? (
+                <img src={t.avatar} alt={t.name} className="h-12 w-12 rounded-full object-cover" />
+              ) : (
+                <Avatar className="h-12 w-12">
+                  <AvatarFallback className="bg-primary/10 text-primary text-sm font-bold">
+                    {t.name.charAt(0)}
+                  </AvatarFallback>
+                </Avatar>
+              )}
               <div>
                 <p className="text-sm font-semibold text-foreground">{t.name}</p>
                 <p className="text-xs text-muted-foreground">{t.role}</p>
