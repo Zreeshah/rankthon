@@ -14,6 +14,7 @@ import ExpectedResults from "@/components/home/ExpectedResults";
 import WhyChooseRankthon from "@/components/home/WhyChooseRankthon";
 import UrgencyCTA from "@/components/home/UrgencyCTA";
 import SelectedWorks from "@/components/home/SelectedWorks";
+import Testimonials from "@/components/Testimonials";
 import heroBg from "@/assets/hero-bg.jpg";
 import {
   ArrowRight,
@@ -265,6 +266,9 @@ const Index = () => {
 
       {/* Selected Works */}
       <SelectedWorks />
+
+      {/* What Our Clients Say */}
+      <Testimonials />
 
       {/* Why Businesses Choose Rankthon */}
       <WhyChooseRankthon />

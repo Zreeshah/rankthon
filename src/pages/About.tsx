@@ -4,6 +4,7 @@ import SEOHead from "@/components/SEOHead";
 import Layout from "@/components/Layout";
 import AnimatedSection from "@/components/AnimatedSection";
 import { motion } from "framer-motion";
+import Testimonials from "@/components/Testimonials";
 import {
   ArrowRight,
   Award,
@@ -418,6 +419,9 @@ const About = () => (
         </div>
       </div>
     </section>
+
+    {/* Testimonials */}
+    <Testimonials />
 
     {/* Values */}
     <section className="py-20 md:py-28">
