@@ -3,6 +3,7 @@ import { Star, Quote } from "lucide-react";
 import AnimatedSection from "@/components/AnimatedSection";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import maryemAvatar from "@/assets/maryem-essadik.webp";
+import minkeAvatar from "@/assets/minke-trump.webp";
 
 const testimonials = [
 {
@@ -26,7 +27,7 @@ const testimonials = [
   "Their team is professional, proactive, and truly dedicated to delivering results. I highly recommend Rankthon for anyone looking to take their business to the next level!",
   name: "Minke Trump",
   role: "The Blacksheep Institute",
-  avatar: "",
+  avatar: minkeAvatar,
   stars: 5
 },
 {
