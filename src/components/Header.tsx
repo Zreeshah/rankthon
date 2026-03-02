@@ -16,7 +16,7 @@ const navLinks = [
   { label: "Services", href: "/services", hasDropdown: true },
   { label: "Case Studies", href: "/case-studies" },
   { label: "About", href: "/about" },
-  { label: "Blog", href: "/blog" },
+  
   { label: "Contact", href: "/contact" },
 ];
 
