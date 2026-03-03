@@ -71,7 +71,7 @@ const SelectedWorks = () => (
             <span className="text-primary">For Themselves.</span>
           </h2>
         </div>
-        <Button variant="outline" asChild className="border-background/40 text-background hover:bg-background/10 dark:border-border dark:text-foreground dark:hover:bg-accent">
+        <Button variant="outline" asChild className="border-foreground/40 text-foreground bg-background hover:bg-foreground hover:text-background dark:border-border dark:text-foreground dark:hover:bg-accent">
           <Link to="/case-studies">
             All Case Studies <ArrowRight className="ml-2 h-4 w-4" />
           </Link>
