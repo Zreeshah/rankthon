@@ -111,7 +111,7 @@ const Testimonials = () =>
             </p>
             <div className="flex items-center gap-3 border-t border-border pt-4">
             {t.avatar ?
-          <img src={t.avatar} alt={t.name} className="h-12 w-12 rounded-full object-contain" /> :
+          <img src={t.avatar} alt={t.name} className="h-12 w-12 rounded-full object-contain" loading="lazy" decoding="async" width={48} height={48} /> :
 
           <Avatar className="h-12 w-12">
                   <AvatarFallback className="bg-primary/10 text-primary text-sm font-bold">

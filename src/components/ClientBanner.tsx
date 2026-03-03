@@ -42,10 +42,11 @@ const ClientCard = ({ name, domain }: { name: string; domain: string }) => (
       <img
         alt={`${name} logo`}
         loading="lazy"
-        width="24"
-        height="24"
+        decoding="async"
+        width={24}
+        height={24}
         className="h-6 w-6 object-contain opacity-60 transition-opacity group-hover:opacity-100"
-        src={`https://www.google.com/s2/favicons?domain=${domain}&sz=128`}
+        src={`https://www.google.com/s2/favicons?domain=${domain}&sz=64`}
       />
     </div>
     <div className="min-w-0">

@@ -26,7 +26,7 @@ const Footer = () => (
     <div className="container py-16">
       <div className="grid gap-12 md:grid-cols-4">
         <div>
-          <img src={logo} alt="Rankthon" className="h-8 w-auto brightness-0 invert" />
+          <img src={logo} alt="Rankthon" className="h-8 w-auto brightness-0 invert" width={120} height={40} loading="lazy" />
           <p className="mt-4 text-sm leading-relaxed opacity-70">
             Data-driven SEO strategies that deliver measurable results for local businesses and e-commerce brands.
           </p>

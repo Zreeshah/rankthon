@@ -128,12 +128,12 @@ const Index = () => {
       {/* Hero Section */}
       <section
         className="relative overflow-hidden bg-hero-bg"
-        style={{
-          backgroundImage: `url(${heroBg})`,
-          backgroundSize: "cover",
-          backgroundPosition: "center",
-        }}
       >
+        <div
+          className="absolute inset-0 bg-cover bg-center"
+          style={{ backgroundImage: `url(${heroBg})` }}
+          role="presentation"
+        />
         <div className="absolute inset-0 bg-background/90" />
         <div className="container relative z-10 py-24 md:py-32 lg:py-44">
           <div className="mx-auto max-w-3xl text-center">
