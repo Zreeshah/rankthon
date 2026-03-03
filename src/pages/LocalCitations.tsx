@@ -159,6 +159,14 @@ const LocalCitations = () => {
         title="Local SEO Citations Services — Build Authority | Rankthon"
         description="Build powerful, consistent Local SEO Citations that strengthen your authority, improve local rankings, and increase visibility in the Google Map Pack."
         canonical="https://rankthon.com/services/local-citations"
+        jsonLd={{
+          "@context": "https://schema.org",
+          "@type": "Service",
+          name: "Local SEO Citation Building",
+          provider: { "@type": "Organization", name: "Rankthon", url: "https://rankthon.com" },
+          description: "Build powerful, consistent Local SEO Citations that strengthen your authority and improve local rankings.",
+          url: "https://rankthon.com/services/local-citations",
+        }}
       />
 
       {/* Inquiry Dialog */}

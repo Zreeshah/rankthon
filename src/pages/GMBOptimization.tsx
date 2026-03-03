@@ -186,6 +186,14 @@ const GMBOptimization = () => (
       title="Google Business Profile (GMB) Optimization Services | Rankthon"
       description="Professional GMB optimization services that boost Map Pack rankings, increase calls, and turn your Google Business Profile into a lead-generating machine."
       canonical="https://rankthon.com/services/gmb-optimization"
+      jsonLd={{
+        "@context": "https://schema.org",
+        "@type": "Service",
+        name: "Google Business Profile Optimization",
+        provider: { "@type": "Organization", name: "Rankthon", url: "https://rankthon.com" },
+        description: "Professional GMB optimization services that boost Map Pack rankings and increase calls.",
+        url: "https://rankthon.com/services/gmb-optimization",
+      }}
     />
 
     {/* Hero */}

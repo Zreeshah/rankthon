@@ -7,6 +7,7 @@ const TermsOfService = () => (
       title="Terms of Service — Rankthon"
       description="Read Rankthon's terms of service governing the use of our website and SEO services."
       canonical="https://rankthon.com/terms"
+      noindex
     />
 
     <section className="py-20 md:py-28">

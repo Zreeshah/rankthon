@@ -6,18 +6,21 @@ interface SEOHeadProps {
   canonical?: string;
   ogImage?: string;
   jsonLd?: object;
+  noindex?: boolean;
 }
 
-const SEOHead = ({ title, description, canonical, ogImage, jsonLd }: SEOHeadProps) => (
+const SEOHead = ({ title, description, canonical, ogImage, jsonLd, noindex }: SEOHeadProps) => (
   <Helmet>
     <title>{title}</title>
     <meta name="description" content={description} />
     {canonical && <link rel="canonical" href={canonical} />}
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
 
     {/* Open Graph */}
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
+    {canonical && <meta property="og:url" content={canonical} />}
     {ogImage && <meta property="og:image" content={ogImage} />}
 
     {/* Twitter Card */}

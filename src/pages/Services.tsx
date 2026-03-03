@@ -102,6 +102,22 @@ const Services = () => (
       title="SEO Services — Local SEO, E-commerce & Technical | Rankthon"
       description="Comprehensive SEO services including Local SEO, E-commerce SEO, Technical SEO, and Content & Link Building. Get measurable results for your business."
       canonical="https://rankthon.com/services"
+      jsonLd={{
+        "@context": "https://schema.org",
+        "@type": "Service",
+        provider: { "@type": "Organization", name: "Rankthon", url: "https://rankthon.com" },
+        name: "SEO Services",
+        description: "Comprehensive SEO services including Local SEO, E-commerce SEO, Technical SEO, and Content & Link Building.",
+        url: "https://rankthon.com/services",
+        hasOfferCatalog: {
+          "@type": "OfferCatalog",
+          name: "SEO Services",
+          itemListElement: servicesData.map((s) => ({
+            "@type": "Offer",
+            itemOffered: { "@type": "Service", name: s.title, description: s.description },
+          })),
+        },
+      }}
     />
 
     {/* Hero */}

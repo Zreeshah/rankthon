@@ -80,6 +80,19 @@ const About = () => (
       title="About Rankthon — Meet Abuzar & the Team"
       description="Learn about Rankthon, founded by Abuzar. We're a data-driven SEO agency helping local businesses and e-commerce brands grow through proven strategies."
       canonical="https://rankthon.com/about"
+      jsonLd={{
+        "@context": "https://schema.org",
+        "@type": "AboutPage",
+        name: "About Rankthon",
+        description: "Learn about Rankthon, founded by Abuzar. Data-driven SEO agency helping local businesses and e-commerce brands grow.",
+        url: "https://rankthon.com/about",
+        mainEntity: {
+          "@type": "Organization",
+          name: "Rankthon",
+          url: "https://rankthon.com",
+          founder: { "@type": "Person", name: "Abuzar" },
+        },
+      }}
     />
 
     {/* Hero */}
