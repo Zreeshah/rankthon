@@ -63,6 +63,22 @@ const CaseStudies = () => (
       title="SEO Case Studies — Real Results | Rankthon"
       description="See real SEO results from Rankthon clients. Case studies from local businesses and e-commerce brands with measurable traffic and revenue growth."
       canonical="https://rankthon.com/case-studies"
+      jsonLd={{
+        "@context": "https://schema.org",
+        "@type": "CollectionPage",
+        name: "SEO Case Studies",
+        description: "Real SEO results from Rankthon clients with measurable traffic and revenue growth.",
+        url: "https://rankthon.com/case-studies",
+        mainEntity: {
+          "@type": "ItemList",
+          itemListElement: caseStudies.map((cs, i) => ({
+            "@type": "ListItem",
+            position: i + 1,
+            name: cs.title,
+            url: `https://rankthon.com${cs.link}`,
+          })),
+        },
+      }}
     />
 
     <section className="bg-section-alt py-20 md:py-28">

@@ -7,6 +7,7 @@ const PrivacyPolicy = () => (
       title="Privacy Policy — Rankthon"
       description="Read Rankthon's privacy policy to understand how we collect, use, and protect your personal information."
       canonical="https://rankthon.com/privacy"
+      noindex
     />
 
     <section className="py-20 md:py-28">
