@@ -1,3 +1,4 @@
+import { lazy, Suspense } from "react";
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
@@ -5,25 +6,34 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import { HelmetProvider } from "react-helmet-async";
 import { ThemeProvider } from "@/components/ThemeProvider";
-import Index from "./pages/Index";
-import Services from "./pages/Services";
-import LocalCitations from "./pages/LocalCitations";
-import GMBOptimization from "./pages/GMBOptimization";
-import About from "./pages/About";
-import Contact from "./pages/Contact";
-import CaseStudies from "./pages/CaseStudies";
-
-import MarfourCaseStudy from "./pages/MarfourCaseStudy";
-import TherapistCaseStudy from "./pages/TherapistCaseStudy";
-import EternalWigsCaseStudy from "./pages/EternalWigsCaseStudy";
-import RoomzzzCaseStudy from "./pages/RoomzzzCaseStudy";
-import BlacksheepCaseStudy from "./pages/BlacksheepCaseStudy";
-import PrivacyPolicy from "./pages/PrivacyPolicy";
-import TermsOfService from "./pages/TermsOfService";
-import NotFound from "./pages/NotFound";
 import ScrollToHash from "./components/ScrollToHash";
 
+// Eager-load homepage for LCP
+import Index from "./pages/Index";
+
+// Lazy-load all other routes
+const Services = lazy(() => import("./pages/Services"));
+const LocalCitations = lazy(() => import("./pages/LocalCitations"));
+const GMBOptimization = lazy(() => import("./pages/GMBOptimization"));
+const About = lazy(() => import("./pages/About"));
+const Contact = lazy(() => import("./pages/Contact"));
+const CaseStudies = lazy(() => import("./pages/CaseStudies"));
+const MarfourCaseStudy = lazy(() => import("./pages/MarfourCaseStudy"));
+const TherapistCaseStudy = lazy(() => import("./pages/TherapistCaseStudy"));
+const EternalWigsCaseStudy = lazy(() => import("./pages/EternalWigsCaseStudy"));
+const RoomzzzCaseStudy = lazy(() => import("./pages/RoomzzzCaseStudy"));
+const BlacksheepCaseStudy = lazy(() => import("./pages/BlacksheepCaseStudy"));
+const PrivacyPolicy = lazy(() => import("./pages/PrivacyPolicy"));
+const TermsOfService = lazy(() => import("./pages/TermsOfService"));
+const NotFound = lazy(() => import("./pages/NotFound"));
+
 const queryClient = new QueryClient();
+
+const PageLoader = () => (
+  <div className="flex min-h-screen items-center justify-center">
+    <div className="h-8 w-8 animate-spin rounded-full border-4 border-primary border-t-transparent" />
+  </div>
+);
 
 const App = () => (
   <HelmetProvider>
@@ -34,24 +44,25 @@ const App = () => (
         <Sonner />
         <BrowserRouter>
           <ScrollToHash />
-          <Routes>
-            <Route path="/" element={<Index />} />
-            <Route path="/services" element={<Services />} />
-            <Route path="/services/local-citations" element={<LocalCitations />} />
-            <Route path="/services/gmb-optimization" element={<GMBOptimization />} />
-            <Route path="/about" element={<About />} />
-            <Route path="/contact" element={<Contact />} />
-            <Route path="/case-studies" element={<CaseStudies />} />
-            <Route path="/case-studies/marfour" element={<MarfourCaseStudy />} />
-            <Route path="/case-studies/therapist" element={<TherapistCaseStudy />} />
-            <Route path="/case-studies/eternal-wigs" element={<EternalWigsCaseStudy />} />
-            <Route path="/case-studies/roomzzz" element={<RoomzzzCaseStudy />} />
-            <Route path="/case-studies/blacksheep" element={<BlacksheepCaseStudy />} />
-            
-            <Route path="/privacy" element={<PrivacyPolicy />} />
-            <Route path="/terms" element={<TermsOfService />} />
-            <Route path="*" element={<NotFound />} />
-          </Routes>
+          <Suspense fallback={<PageLoader />}>
+            <Routes>
+              <Route path="/" element={<Index />} />
+              <Route path="/services" element={<Services />} />
+              <Route path="/services/local-citations" element={<LocalCitations />} />
+              <Route path="/services/gmb-optimization" element={<GMBOptimization />} />
+              <Route path="/about" element={<About />} />
+              <Route path="/contact" element={<Contact />} />
+              <Route path="/case-studies" element={<CaseStudies />} />
+              <Route path="/case-studies/marfour" element={<MarfourCaseStudy />} />
+              <Route path="/case-studies/therapist" element={<TherapistCaseStudy />} />
+              <Route path="/case-studies/eternal-wigs" element={<EternalWigsCaseStudy />} />
+              <Route path="/case-studies/roomzzz" element={<RoomzzzCaseStudy />} />
+              <Route path="/case-studies/blacksheep" element={<BlacksheepCaseStudy />} />
+              <Route path="/privacy" element={<PrivacyPolicy />} />
+              <Route path="/terms" element={<TermsOfService />} />
+              <Route path="*" element={<NotFound />} />
+            </Routes>
+          </Suspense>
         </BrowserRouter>
         </TooltipProvider>
       </QueryClientProvider>

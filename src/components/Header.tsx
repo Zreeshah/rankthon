@@ -41,7 +41,7 @@ const Header = () => {
     <header className="sticky top-0 z-50 border-b border-border bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/80">
       <div className="container flex h-16 items-center justify-between">
         <Link to="/" className="flex items-center gap-2">
-          <img src={logo} alt="Rankthon" className="h-8 w-auto md:h-10 dark:brightness-0 dark:invert" />
+          <img src={logo} alt="Rankthon" className="h-8 w-auto md:h-10 dark:brightness-0 dark:invert" width={120} height={40} />
         </Link>
 
         {/* Desktop Nav */}

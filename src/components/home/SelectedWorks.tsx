@@ -95,6 +95,9 @@ const SelectedWorks = () => (
                 alt={`${work.title} case study screenshot`}
                 className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
                 loading="lazy"
+                decoding="async"
+                width={600}
+                height={400}
               />
               {/* Overlay */}
               <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent transition-opacity" />
