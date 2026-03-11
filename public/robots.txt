@@ -12,5 +12,9 @@ Allow: /
 
 User-agent: *
 Allow: /
+Disallow: /*?a=
+Disallow: /*?channel=
+Disallow: /*?from=
+Disallow: /*?name=
 
 Sitemap: https://rankthon.com/sitemap.xml
