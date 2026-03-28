@@ -1,163 +1,288 @@
+import { useState } from "react";
 import SEOHead from "@/components/SEOHead";
 import Layout from "@/components/Layout";
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { motion, AnimatePresence } from "framer-motion";
+import AnimatedSection from "@/components/AnimatedSection";
+
+import marfourFinal1 from "@/assets/marfour-final-1.webp";
+import therapistNearMe from "@/assets/therapist-near-me-auckland.webp";
+import eternalwigsAfterSeo from "@/assets/eternalwigs-after-seo.webp";
+import roomzzzHero from "@/assets/roomzzz-hero.webp";
+import blacksheepHero from "@/assets/blacksheep-hero.webp";
+import cdbGsc from "@/assets/cdb-gsc-performance.jpeg";
+
+const categories = ["All", "Local SEO", "E-commerce SEO", "Content & Technical SEO"] as const;
+type Category = (typeof categories)[number];
 
 const caseStudies = [
   {
     id: 0,
-    category: "Local SEO",
-    title: "MARFOUR Law — International Law Firm",
-    problem: "Limited online visibility with only 200 monthly visitors. No local search rankings for legal services in Barcelona.",
-    result: "200 to 10K+ monthly visitors, €31,465 in local sales",
+    category: "Local SEO" as Category,
+    title: "MARFOUR Law Firm",
+    subtitle: "International Law Firm — Barcelona",
+    result: "200 → 10K+ monthly visitors",
     metric: "€31,465",
-    kpis: ["5,000% traffic growth", "€31,465 local sales revenue", "#1 local search rankings", "10K+ monthly visitors"],
+    metricLabel: "Traffic Value",
+    image: marfourFinal1,
     link: "/case-studies/marfour",
+    featured: true,
   },
   {
     id: 1,
-    category: "Local SEO",
-    title: "Conscious Counselling — Therapist in Auckland",
-    problem: "Website ranked beyond top 20 for \"Therapist in Auckland.\" Minimal local visibility and client inquiries.",
+    category: "Local SEO" as Category,
+    title: "Conscious Counselling",
+    subtitle: "Therapist Practice — Auckland, NZ",
     result: "Top 5 Google ranking in 3 months",
     metric: "Top 5",
-    kpis: ["20+ → Top 5 ranking", "Substantial traffic increase", "More appointment bookings", "Higher GMB engagement"],
+    metricLabel: "Google Ranking",
+    image: therapistNearMe,
     link: "/case-studies/therapist",
+    featured: false,
   },
   {
     id: 2,
-    category: "E-commerce",
-    title: "Eternal Wigs — Premium Human Hair Wigs",
-    problem: "Low organic traffic, poor keyword visibility, and only £10K in monthly revenue despite high-quality products.",
-    result: "£10K to £100K+ monthly sales in 10 months",
+    category: "E-commerce SEO" as Category,
+    title: "Eternal Wigs",
+    subtitle: "Premium Human Hair Wigs — UK",
+    result: "£10K → £100K+ monthly sales",
     metric: "£100K+",
-    kpis: ["10X revenue growth", "166% traffic increase", "Page 1 rankings", "24K+ monthly visitors"],
+    metricLabel: "Monthly Revenue",
+    image: eternalwigsAfterSeo,
     link: "/case-studies/eternal-wigs",
+    featured: true,
   },
   {
     id: 3,
-    category: "SEO",
-    title: "Roomzzz.com — UK Hotel Brand",
-    problem: "Untapped keyword opportunities and fierce competition in the UK hospitality sector.",
+    category: "Content & Technical SEO" as Category,
+    title: "Roomzzz Aparthotels",
+    subtitle: "UK Hotel Brand — Multi-location",
     result: "Keyword dominance & outranked competitors",
     metric: "#1",
-    kpis: ["Keyword dominance", "Outranked competitors", "Increased organic traffic", "More bookings & revenue"],
+    metricLabel: "Top Rankings",
+    image: roomzzzHero,
     link: "/case-studies/roomzzz",
+    featured: false,
   },
   {
     id: 4,
-    category: "SEO",
-    title: "The Blacksheep — Online Education Platform",
-    problem: "Brand new website with zero organic traffic in a highly saturated online education landscape.",
-    result: "Zero to 60K monthly visitors",
+    category: "Content & Technical SEO" as Category,
+    title: "The Blacksheep Institute",
+    subtitle: "Online Education Platform",
+    result: "0 → 60K monthly visitors",
     metric: "60K",
-    kpis: ["0 → 60K monthly visitors", "Top keyword rankings", "Thriving community engagement", "Ongoing growth"],
+    metricLabel: "Monthly Visitors",
+    image: blacksheepHero,
     link: "/case-studies/blacksheep",
+    featured: false,
   },
   {
     id: 5,
-    category: "E-commerce SEO",
-    title: "Custom Design Boxes — Packaging eCommerce",
-    problem: "Virtually invisible in search with product pages stuck on page 3+. Competing against established global packaging brands with massive domain authority.",
-    result: "340% traffic growth in 3 months",
+    category: "E-commerce SEO" as Category,
+    title: "Custom Design Boxes",
+    subtitle: "Packaging eCommerce",
+    result: "340% organic traffic growth in 3 months",
     metric: "7.48K",
-    kpis: ["340% organic traffic growth", "1.5M impressions", "150+ top 20 keywords", "80+ daily clicks"],
+    metricLabel: "Clicks in 3 Months",
+    image: cdbGsc,
     link: "/case-studies/custom-design-boxes",
+    featured: false,
   },
 ];
 
-const CaseStudies = () => (
-  <Layout>
-    <SEOHead
-      title="SEO Case Studies — Real Results | Rankthon"
-      description="See real SEO results from Rankthon clients. Case studies from local businesses and e-commerce brands with measurable traffic and revenue growth."
-      canonical="https://rankthon.com/case-studies"
-      jsonLd={{
-        "@context": "https://schema.org",
-        "@type": "CollectionPage",
-        name: "SEO Case Studies",
-        description: "Real SEO results from Rankthon clients with measurable traffic and revenue growth.",
-        url: "https://rankthon.com/case-studies",
-        mainEntity: {
-          "@type": "ItemList",
-          itemListElement: caseStudies.map((cs, i) => ({
-            "@type": "ListItem",
-            position: i + 1,
-            name: cs.title,
-            url: `https://rankthon.com${cs.link}`,
-          })),
-        },
-      }}
-    />
+const CaseStudies = () => {
+  const [activeCategory, setActiveCategory] = useState<Category>("All");
 
-    <section className="bg-section-alt py-20 md:py-28">
-      <div className="container">
-        <div className="mx-auto max-w-2xl text-center">
-          <p className="mb-3 text-sm font-semibold uppercase tracking-widest text-primary">Case Studies</p>
-          <h1 className="mb-4 text-4xl font-bold tracking-tight text-foreground md:text-5xl">
-            Real Results for <span className="text-primary">Real Businesses</span>
-          </h1>
-          <p className="text-lg text-muted-foreground">
-            Every number here is backed by data. See how we've helped businesses like yours grow.
-          </p>
+  const filtered = activeCategory === "All"
+    ? caseStudies
+    : caseStudies.filter((s) => s.category === activeCategory);
+
+  return (
+    <Layout>
+      <SEOHead
+        title="SEO Case Studies — Real Results | Rankthon"
+        description="See real SEO results from Rankthon clients. Case studies from local businesses and e-commerce brands with measurable traffic and revenue growth."
+        canonical="https://rankthon.com/case-studies"
+        jsonLd={{
+          "@context": "https://schema.org",
+          "@type": "CollectionPage",
+          name: "SEO Case Studies",
+          description: "Real SEO results from Rankthon clients with measurable traffic and revenue growth.",
+          url: "https://rankthon.com/case-studies",
+          mainEntity: {
+            "@type": "ItemList",
+            itemListElement: caseStudies.map((cs, i) => ({
+              "@type": "ListItem",
+              position: i + 1,
+              name: cs.title,
+              url: `https://rankthon.com${cs.link}`,
+            })),
+          },
+        }}
+      />
+
+      {/* Hero */}
+      <section className="bg-foreground py-20 md:py-28 text-background">
+        <div className="container">
+          <AnimatedSection className="mx-auto max-w-3xl text-center">
+            <p className="mb-3 text-sm font-semibold uppercase tracking-widest text-primary">
+              Case Studies
+            </p>
+            <h1 className="mb-4 text-4xl font-bold tracking-tight md:text-5xl lg:text-6xl">
+              Real Results for{" "}
+              <span className="text-primary">Real Businesses</span>
+            </h1>
+            <p className="text-lg text-background/70">
+              Every number here is backed by data. See how we've helped businesses across
+              industries achieve measurable growth.
+            </p>
+          </AnimatedSection>
+
+          {/* Stats bar */}
+          <AnimatedSection delay={0.2} className="mt-14">
+            <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
+              {[
+                { value: "6+", label: "Clients Served" },
+                { value: "340%", label: "Avg Traffic Growth" },
+                { value: "£100K+", label: "Revenue Generated" },
+                { value: "150+", label: "Page 1 Rankings" },
+              ].map((stat) => (
+                <div key={stat.label} className="rounded-lg border border-background/10 bg-background/5 p-5 text-center">
+                  <p className="text-2xl font-bold text-primary md:text-3xl">{stat.value}</p>
+                  <p className="mt-1 text-xs text-background/60">{stat.label}</p>
+                </div>
+              ))}
+            </div>
+          </AnimatedSection>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <section className="py-20 md:py-28">
-      <div className="container space-y-12">
-        {caseStudies.map((study) => {
-          const Wrapper = study.link ? Link : "div";
-          const wrapperProps = study.link ? { to: study.link } : {};
-          return (
-            <Wrapper key={study.id} {...wrapperProps as any} className={`block rounded-lg border border-border bg-card p-8 md:p-12 transition-shadow hover:shadow-lg ${study.link ? "cursor-pointer" : ""}`}>
-              <div className="grid gap-8 md:grid-cols-3">
-                <div className="md:col-span-2">
-                  <span className="inline-block rounded-full bg-primary/10 px-3 py-1 text-xs font-medium text-primary">
-                    {study.category}
+      {/* Filter + Grid */}
+      <section className="py-16 md:py-24">
+        <div className="container">
+          {/* Category Filters */}
+          <div className="mb-12 flex flex-wrap items-center justify-center gap-3">
+            {categories.map((cat) => (
+              <button
+                key={cat}
+                onClick={() => setActiveCategory(cat)}
+                className={`rounded-full px-5 py-2.5 text-sm font-medium transition-all duration-300 ${
+                  activeCategory === cat
+                    ? "bg-primary text-primary-foreground shadow-md"
+                    : "border border-border bg-card text-muted-foreground hover:border-primary/40 hover:text-foreground"
+                }`}
+              >
+                {cat}
+                {cat !== "All" && (
+                  <span className="ml-1.5 text-xs opacity-60">
+                    ({caseStudies.filter((s) => s.category === cat).length})
                   </span>
-                  <h2 className="mt-3 text-2xl font-bold text-foreground">{study.title}</h2>
-                  <p className="mt-2 text-muted-foreground"><strong>Challenge:</strong> {study.problem}</p>
-                  <ul className="mt-4 space-y-2">
-                    {study.kpis.map((kpi) => (
-                      <li key={kpi} className="flex items-center gap-2 text-sm text-muted-foreground">
-                        <span className="h-1.5 w-1.5 rounded-full bg-primary" />
-                        {kpi}
-                      </li>
-                    ))}
-                  </ul>
-                  {study.link && (
-                    <p className="mt-4 inline-flex items-center gap-1 text-sm font-medium text-primary">
-                      View Full Case Study <ArrowRight className="h-4 w-4" />
-                    </p>
-                  )}
-                </div>
-                <div className="flex items-center justify-center">
-                  <div className="text-center">
-                    <p className="text-5xl font-bold text-primary">{study.metric}</p>
-                    <p className="mt-2 text-sm text-muted-foreground">{study.result}</p>
-                  </div>
-                </div>
-              </div>
-            </Wrapper>
-          );
-        })}
-      </div>
-    </section>
+                )}
+              </button>
+            ))}
+          </div>
 
-    <section className="bg-foreground py-20 text-background">
-      <div className="container text-center">
-        <h2 className="mb-4 text-3xl font-bold tracking-tight">
-          Want Results Like These?
-        </h2>
-        <p className="mb-8 text-lg opacity-70">Get your free SEO audit today.</p>
-        <Button size="lg" asChild className="bg-primary text-primary-foreground hover:bg-primary/90">
-          <Link to="/contact">Start Your Growth <ArrowRight className="ml-2 h-4 w-4" /></Link>
-        </Button>
-      </div>
-    </section>
-  </Layout>
-);
+          {/* Case Study Cards */}
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={activeCategory}
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -10 }}
+              transition={{ duration: 0.3 }}
+              className="grid gap-6 md:grid-cols-2 lg:grid-cols-3"
+            >
+              {filtered.map((study, i) => (
+                <motion.div
+                  key={study.id}
+                  initial={{ opacity: 0, y: 30 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.4, delay: i * 0.08 }}
+                  className={study.featured ? "md:col-span-2 lg:col-span-2" : ""}
+                >
+                  <Link
+                    to={study.link}
+                    className="group block h-full overflow-hidden rounded-xl border border-border bg-card transition-all duration-300 hover:shadow-xl hover:border-primary/30"
+                  >
+                    {/* Image */}
+                    <div className={`relative overflow-hidden ${study.featured ? "h-64 md:h-80" : "h-52 md:h-60"}`}>
+                      <img
+                        src={study.image}
+                        alt={`${study.title} case study screenshot`}
+                        className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                        loading="lazy"
+                        decoding="async"
+                        width={600}
+                        height={400}
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent" />
+
+                      {/* Metric overlay */}
+                      <div className="absolute bottom-4 left-4 right-4 flex items-end justify-between">
+                        <span className="rounded-full bg-primary/90 px-3 py-1 text-xs font-semibold text-primary-foreground backdrop-blur-sm">
+                          {study.category}
+                        </span>
+                        <div className="text-right">
+                          <p className="text-2xl font-extrabold text-primary drop-shadow-lg">{study.metric}</p>
+                          <p className="text-xs text-white/70">{study.metricLabel}</p>
+                        </div>
+                      </div>
+                    </div>
+
+                    {/* Content */}
+                    <div className="p-6">
+                      <h2 className="text-xl font-bold text-foreground group-hover:text-primary transition-colors">
+                        {study.title}
+                      </h2>
+                      <p className="mt-1 text-sm text-muted-foreground">{study.subtitle}</p>
+                      <p className="mt-3 text-sm text-muted-foreground">{study.result}</p>
+
+                      <div className="mt-4 flex items-center justify-between">
+                        <span className="inline-flex items-center gap-1 text-sm font-medium text-primary">
+                          View Case Study <ArrowRight className="h-3.5 w-3.5" />
+                        </span>
+                        <span className="flex h-9 w-9 items-center justify-center rounded-full bg-primary/10 text-primary opacity-0 transition-all duration-300 group-hover:opacity-100">
+                          <ArrowUpRight className="h-4 w-4" />
+                        </span>
+                      </div>
+                    </div>
+                  </Link>
+                </motion.div>
+              ))}
+            </motion.div>
+          </AnimatePresence>
+
+          {/* Empty state */}
+          {filtered.length === 0 && (
+            <div className="py-20 text-center">
+              <p className="text-lg text-muted-foreground">No case studies in this category yet.</p>
+            </div>
+          )}
+        </div>
+      </section>
+
+      {/* CTA */}
+      <section className="bg-foreground py-20 text-background">
+        <div className="container text-center">
+          <AnimatedSection>
+            <h2 className="mb-4 text-3xl font-bold tracking-tight md:text-4xl">
+              Want Results Like These?
+            </h2>
+            <p className="mb-8 text-lg opacity-70">
+              Get your free SEO audit today and discover your growth potential.
+            </p>
+            <Button size="lg" asChild className="bg-primary text-primary-foreground hover:bg-primary/90">
+              <Link to="/contact">
+                Start Your Growth <ArrowRight className="ml-2 h-4 w-4" />
+              </Link>
+            </Button>
+          </AnimatedSection>
+        </div>
+      </section>
+    </Layout>
+  );
+};
 
 export default CaseStudies;
