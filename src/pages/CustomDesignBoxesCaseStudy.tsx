@@ -143,7 +143,7 @@ const CustomDesignBoxesCaseStudy = () => (
               <p className="mb-3 text-muted-foreground">Rather than targeting broad, high-competition head terms, we built a strategy around long-tail keywords that matched real buyer intent:</p>
               <ul className="space-y-2">
                 {[
-                  "Mapped high-intent long-tail keywords to specific product and category pages — targeting queries like "custom printed mailer boxes wholesale" and "branded packaging for small business."",
+                  'Mapped high-intent long-tail keywords to specific product and category pages — targeting queries like "custom printed mailer boxes wholesale" and "branded packaging for small business."',
                   "Rewrote product page copy with SEO-optimised, conversion-focused descriptions that naturally integrated target keywords without sacrificing readability.",
                   "Designed a strategic internal linking architecture that distributed page authority and reinforced topical clusters across the site.",
                   "Optimised meta titles and descriptions with compelling CTAs, resulting in measurable CTR improvements from search results.",
