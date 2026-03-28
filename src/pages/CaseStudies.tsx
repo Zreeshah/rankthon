@@ -55,6 +55,16 @@ const caseStudies = [
     kpis: ["0 → 60K monthly visitors", "Top keyword rankings", "Thriving community engagement", "Ongoing growth"],
     link: "/case-studies/blacksheep",
   },
+  {
+    id: 5,
+    category: "E-commerce SEO",
+    title: "Custom Design Boxes — Packaging eCommerce",
+    problem: "Virtually invisible in search with product pages stuck on page 3+. Competing against established global packaging brands with massive domain authority.",
+    result: "340% traffic growth in 3 months",
+    metric: "7.48K",
+    kpis: ["340% organic traffic growth", "1.5M impressions", "150+ top 20 keywords", "80+ daily clicks"],
+    link: "/case-studies/custom-design-boxes",
+  },
 ];
 
 const CaseStudies = () => (

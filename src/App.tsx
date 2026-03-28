@@ -23,6 +23,7 @@ const TherapistCaseStudy = lazy(() => import("./pages/TherapistCaseStudy"));
 const EternalWigsCaseStudy = lazy(() => import("./pages/EternalWigsCaseStudy"));
 const RoomzzzCaseStudy = lazy(() => import("./pages/RoomzzzCaseStudy"));
 const BlacksheepCaseStudy = lazy(() => import("./pages/BlacksheepCaseStudy"));
+const CustomDesignBoxesCaseStudy = lazy(() => import("./pages/CustomDesignBoxesCaseStudy"));
 const PrivacyPolicy = lazy(() => import("./pages/PrivacyPolicy"));
 const TermsOfService = lazy(() => import("./pages/TermsOfService"));
 const NotFound = lazy(() => import("./pages/NotFound"));
@@ -58,6 +59,7 @@ const App = () => (
               <Route path="/case-studies/eternal-wigs" element={<EternalWigsCaseStudy />} />
               <Route path="/case-studies/roomzzz" element={<RoomzzzCaseStudy />} />
               <Route path="/case-studies/blacksheep" element={<BlacksheepCaseStudy />} />
+              <Route path="/case-studies/custom-design-boxes" element={<CustomDesignBoxesCaseStudy />} />
               <Route path="/privacy" element={<PrivacyPolicy />} />
               <Route path="/terms" element={<TermsOfService />} />
               <Route path="*" element={<NotFound />} />
