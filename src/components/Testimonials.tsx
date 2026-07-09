@@ -2,7 +2,6 @@ import { motion } from "framer-motion";
 import { Star, Quote } from "lucide-react";
 import AnimatedSection from "@/components/AnimatedSection";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import maryemAvatar from "@/assets/maryem-essadik.webp";
 import minkeAvatar from "@/assets/minke-trump.webp";
 import funmiAvatar from "@/assets/funmi-eternal-wigs.webp";
 
@@ -18,9 +17,9 @@ const testimonials = [
 {
   quote:
   "They are magicians. Abuzar and his team really helped our Law firm to generate 6 digits in leads — that's too in just a few months.",
-  name: "Maryem Essadik",
-  role: "Marfour International Law Firm",
-  avatar: maryemAvatar,
+  name: "Verified Client",
+  role: "International Law Firm",
+  avatar: "",
   stars: 5
 },
 {

@@ -18,7 +18,7 @@ const GMBOptimization = lazy(() => import("./pages/GMBOptimization"));
 const About = lazy(() => import("./pages/About"));
 const Contact = lazy(() => import("./pages/Contact"));
 const CaseStudies = lazy(() => import("./pages/CaseStudies"));
-const MarfourCaseStudy = lazy(() => import("./pages/MarfourCaseStudy"));
+const LawFirmCaseStudy = lazy(() => import("./pages/LawFirmCaseStudy"));
 const TherapistCaseStudy = lazy(() => import("./pages/TherapistCaseStudy"));
 const EternalWigsCaseStudy = lazy(() => import("./pages/EternalWigsCaseStudy"));
 const RoomzzzCaseStudy = lazy(() => import("./pages/RoomzzzCaseStudy"));
@@ -54,7 +54,7 @@ const App = () => (
               <Route path="/about" element={<About />} />
               <Route path="/contact" element={<Contact />} />
               <Route path="/case-studies" element={<CaseStudies />} />
-              <Route path="/case-studies/marfour" element={<MarfourCaseStudy />} />
+              <Route path="/case-studies/law-firm-seo" element={<LawFirmCaseStudy />} />
               <Route path="/case-studies/therapist" element={<TherapistCaseStudy />} />
               <Route path="/case-studies/eternal-wigs" element={<EternalWigsCaseStudy />} />
               <Route path="/case-studies/roomzzz" element={<RoomzzzCaseStudy />} />

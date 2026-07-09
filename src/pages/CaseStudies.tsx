@@ -21,13 +21,13 @@ const caseStudies = [
   {
     id: 0,
     category: "Local SEO" as Category,
-    title: "MARFOUR Law Firm",
-    subtitle: "International Law Firm — Barcelona",
+    title: "International Law Firm",
+    subtitle: "Immigration & Legal Services — Barcelona",
     result: "200 → 10K+ monthly visitors",
     metric: "€31,465",
     metricLabel: "Traffic Value",
     image: marfourFinal1,
-    link: "/case-studies/marfour",
+    link: "/case-studies/law-firm-seo",
     featured: true,
   },
   {

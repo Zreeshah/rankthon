@@ -1,4 +1,7 @@
 {
+  "redirects": [
+    { "source": "/case-studies/marfour", "destination": "/case-studies/law-firm-seo", "permanent": true }
+  ],
   "rewrites": [
     { "source": "/(.*)", "destination": "/index.html" }
   ]

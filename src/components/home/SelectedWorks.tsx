@@ -11,12 +11,12 @@ import therapistNearMeAuckland from "@/assets/therapist-near-me-auckland.webp";
 
 const works = [
   {
-    title: "MARFOUR Law Firm",
+    title: "International Law Firm",
     category: "Local SEO",
     result: "200 → 10K+ monthly visitors",
     metric: "€31,465 traffic value",
     image: marfourFinal1,
-    href: "/case-studies/marfour",
+    href: "/case-studies/law-firm-seo",
     span: "lg:col-span-2 lg:row-span-2",
   },
   {

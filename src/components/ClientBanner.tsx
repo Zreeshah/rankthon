@@ -1,5 +1,4 @@
 const clients = [
-  { name: "MARFOUR Law", domain: "marfrourlaw.com" },
   { name: "Eternal Wigs", domain: "eternalwigs.com" },
   { name: "The Blacksheep", domain: "theblacksheep.community" },
   { name: "Navigent AI", domain: "navigentai.com" },

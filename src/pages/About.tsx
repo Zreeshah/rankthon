@@ -43,10 +43,10 @@ const journeySteps = [
 
 const caseStudies = [
   {
-    title: "Marfour Law Firm",
+    title: "International Law Firm",
     result: "1,200% organic traffic increase in 9 months",
     category: "Local SEO",
-    href: "/case-studies/marfour",
+    href: "/case-studies/law-firm-seo",
   },
   {
     title: "Conscious Counselling",

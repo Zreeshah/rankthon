@@ -53,10 +53,10 @@ const stats = [
 const caseStudies = [
   {
     category: "Local SEO",
-    title: "MARFOUR Law — International Law Firm",
+    title: "International Law Firm",
     result: "200 to 10K+ monthly visitors",
     metric: "€31,465",
-    link: "/case-studies/marfour",
+    link: "/case-studies/law-firm-seo",
   },
   {
     category: "E-commerce",
