@@ -1,5 +1,6 @@
 {
   "redirects": [
+    { "source": "/(.*)", "has": [{ "type": "host", "value": "rankthon.com" }], "destination": "https://www.rankthon.com/$1", "permanent": true },
     { "source": "/case-studies/marfour", "destination": "/case-studies/law-firm-seo", "permanent": true }
   ],
   "rewrites": [

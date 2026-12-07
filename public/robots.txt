@@ -17,4 +17,4 @@ Disallow: /*?channel=
 Disallow: /*?from=
 Disallow: /*?name=
 
-Sitemap: https://rankthon.com/sitemap.xml
+Sitemap: https://www.rankthon.com/sitemap.xml

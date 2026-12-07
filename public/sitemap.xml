@@ -1,72 +1,72 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://rankthon.com/</loc>
+    <loc>https://www.rankthon.com/</loc>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://rankthon.com/services</loc>
+    <loc>https://www.rankthon.com/services</loc>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://rankthon.com/services/local-citations</loc>
+    <loc>https://www.rankthon.com/services/local-citations</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://rankthon.com/services/gmb-optimization</loc>
+    <loc>https://www.rankthon.com/services/gmb-optimization</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://rankthon.com/about</loc>
+    <loc>https://www.rankthon.com/about</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://rankthon.com/case-studies</loc>
+    <loc>https://www.rankthon.com/case-studies</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://rankthon.com/case-studies/law-firm-seo</loc>
+    <loc>https://www.rankthon.com/case-studies/law-firm-seo</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://rankthon.com/case-studies/therapist</loc>
+    <loc>https://www.rankthon.com/case-studies/therapist</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://rankthon.com/case-studies/eternal-wigs</loc>
+    <loc>https://www.rankthon.com/case-studies/eternal-wigs</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://rankthon.com/case-studies/roomzzz</loc>
+    <loc>https://www.rankthon.com/case-studies/roomzzz</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://rankthon.com/case-studies/blacksheep</loc>
+    <loc>https://www.rankthon.com/case-studies/blacksheep</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
-    <loc>https://rankthon.com/contact</loc>
+    <loc>https://www.rankthon.com/contact</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://rankthon.com/privacy</loc>
+    <loc>https://www.rankthon.com/privacy</loc>
     <changefreq>yearly</changefreq>
     <priority>0.2</priority>
   </url>
   <url>
-    <loc>https://rankthon.com/terms</loc>
+    <loc>https://www.rankthon.com/terms</loc>
     <changefreq>yearly</changefreq>
     <priority>0.2</priority>
   </url>
